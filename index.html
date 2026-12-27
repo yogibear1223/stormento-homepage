@@ -1,54 +1,269 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="bands">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171d21">
-  <title>Stormento · Coming soon</title>
-  <link rel="icon" type="image/svg+xml" href="./logo.svg">
-  <style>
-    @font-face {
-      font-family: DM;
-      src: url("./dm.woff") format("woff");
-      font-display: swap;
-    }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      color-scheme: dark;
-      background: #171d21;
-      color: #fafafa;
-      font-family: DM, system-ui, sans-serif;
-      text-align: center;
-    }
-    h1 {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: .26em;
-      margin: 0;
-      font-size: min(10.5vw, 4.5rem);
-      font-weight: 700;
-      letter-spacing: -.0325em;
-      line-height: 1.1;
-    }
-    img { width: 1.34em; height: 1.34em; }
-    p {
-      margin: clamp(1rem, 2.2vw, 1.5rem) 0 0;
-      font-size: clamp(1rem, 2vw, 1.25rem);
-      letter-spacing: .055em;
-      color: #bec5c9;
-    }
-    ::selection { background: #ffe16b; color: #171d21; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1><img src="./logo.svg" alt="">Stormento</h1>
-    <p>Coming soon</p>
-  </main>
-</body>
-</html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b2b">
+<title>Stormento · Coming soon</title>
+<link rel="icon" type="image/svg+xml" href="./logo.svg">
+<style>
+@font-face{font-family:DM;src:url("./dm.woff") format("woff");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:#071b2b;color:#f6fafb;font-family:DM,system-ui;display:grid;place-items:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.actions{position:absolute;top:max(16px,2vw,env(safe-area-inset-top));right:max(16px,3vw,env(safe-area-inset-right));display:flex;gap:8px}
+[hidden]{display:none}
+button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:inherit;background:#071722aa;border:1px solid #d8f3ff38;box-shadow:inset 0 1px 0 #fff2}
+button:hover{background:#23465d}
+button:focus-visible{outline:3px solid #ffe16b;outline-offset:3px}
+button svg{width:22px;height:22px}
+main,footer{grid-area:1/1}
+footer{align-self:end;color:#aec0cb;font-size:13px;font-weight:400;text-align:center;padding:0 12px max(24px,env(safe-area-inset-bottom));text-shadow:0 1px 4px #03131f}
+main{text-align:center;padding:clamp(24px,8svh,76px) 0 24svh;text-shadow:0 2px 16px #02182899}
+main .hero{display:block;width:clamp(86px,min(30vw,19svh),170px);height:auto;overflow:visible;margin:0 auto clamp(10px,2vh,22px);filter:drop-shadow(0 6px 15px #06192733)}
+h1{font-weight:750;letter-spacing:-.048em;font-size:clamp(42px,min(15vw,11svh),100px);line-height:1.05;margin:0}
+p{font-size:clamp(18px,2.25vw,25px);letter-spacing:.07em;margin:clamp(12px,2vh,22px) 0 0}
+html:not(.light) main::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 48% 31% at 50% 49%,#04223c70,transparent);pointer-events:none}
+.light body{color:#102a3b}
+.light main{text-shadow:0 1px 12px #fff9}
+.light button{background:#f7fcffcc;border-color:#21496433}
+.light button:hover{background:white}
+@media(orientation:landscape) and (max-height:480px){main{padding:8px 0 66px}footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}p{margin-top:7px}main .hero{width:22svh}h1{font-size:14svh}}
+@keyframes pass{from{transform:translateX(0)}to{transform:translateX(216px)}}
+.cloudlet{animation:float 9s ease-in-out infinite alternate}
+.drop{animation:fall 2.4s ease-in infinite;stroke:#90daf7;stroke-width:2.6;stroke-linecap:round}
+.mist{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 25% .7% at 26% 16%,#d4eeff22,transparent),radial-gradient(ellipse 27% 1% at 72% 21%,#ffefd827,transparent),radial-gradient(ellipse 20% .5% at 73% 22%,#ffeecd22,transparent);animation:drift 35s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+@keyframes float{from{transform:translate(-3px,1px)}to{transform:translate(3px,-2px)}}
+@keyframes fall{0%{opacity:0;transform:translate(2px,-4px)}28%,60%{opacity:.95}100%{opacity:0;transform:translate(-5px,11px)}}
+.paused *{animation-play-state:paused!important}
+.bands .sun,.shower .contours{display:none}
+.hero{--cycle:19s}
+.front,.sprinkle,.downpour{animation:pass var(--cycle) linear infinite}
+.sprinkle{animation-name:showers}
+.downpour{animation-name:deluge}
+@keyframes showers{0%,38%,92%,100%{opacity:1}48%,82%{opacity:.5}54%,76%{opacity:0}}
+@keyframes deluge{0%,36%,94%,100%{opacity:1}40%,90%{opacity:.35}45%,85%{opacity:0}}
+.beacon{transform-origin:56px 52px;animation:pulse 2.5s ease-out infinite}
+@keyframes pulse{0%{opacity:.9;transform:scale(.63)}85%,100%{opacity:0;transform:scale(1.64)}}
+.streak{stroke:#b8e9ff;stroke-width:2.2;stroke-linecap:round;animation:pour .55s linear infinite;filter:drop-shadow(0 1px 1px #052034)}
+@keyframes pour{0%{opacity:0;transform:translate(0,-3px)}16%,65%{opacity:1}100%{opacity:0;transform:translate(-7px,29px)}}
+.shower .emblem,.bands .cloudlet{display:none}
+.twinkle{position:fixed;z-index:-1;pointer-events:none;width:2px;height:2px;border-radius:50%;transform:translate(-50%,-50%);background:#effaff;box-shadow:0 0 4px 1px #a6deff99;animation:starlight 8s ease-in-out infinite}
+@keyframes starlight{0%,65%,100%{opacity:0}26%{opacity:.56}46%{opacity:.13}54%{opacity:.2}}
+
+#sky{z-index:-2}
+.twinkle{z-index:-2}
+.hail{animation:ice var(--cycle) linear infinite}
+@keyframes ice{0%,15%,100%{opacity:1}24%,94%{opacity:0}}
+.hail circle{fill:#f0fbff;stroke:#548eac;stroke-width:.7;animation:pour .72s linear infinite}
+
+</style></head>
+<body class="landing"><canvas id="sky" aria-hidden="true"></canvas><canvas id="terrain" aria-hidden="true"></canvas><div class="mist"></div>
+<div class="actions" hidden><button id="motion" class="glass"></button><button id="theme" class="glass"></button></div>
+<main><svg class="hero" aria-hidden="true" viewBox="2 -6 116 112">
+<defs><clipPath id="disc"><circle cx="56" cy="52" r="45"/></clipPath>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#102637"/><stop offset="1" stop-color="#23485a"/></linearGradient></defs>
+<circle cx="56" cy="52" r="47" fill="url(#night)" stroke="#93abb7" stroke-width="3"/>
+<g clip-path="url(#disc)" class="contours">
+<g transform="translate(56 52) rotate(45)"><g class="front">
+<g id="storm"><path fill="#245775" d="M10.87,-54 11.69,-53 12.53,-52 13.35,-51 14.11,-50 14.78,-49 15.33,-48 15.71,-47 15.90,-46 15.89,-45 15.65,-44 15.20,-43 14.54,-42 13.69,-41 12.68,-40 11.55,-39 10.33,-38 9.08,-37 7.84,-36 6.65,-35 5.55,-34 4.58,-33 3.75,-32 3.09,-31 2.59,-30 2.26,-29 2.07,-28 2.00,-27 2.03,-26 2.12,-25 2.25,-24 2.37,-23 2.46,-22 2.50,-21 2.47,-20 2.37,-19 2.20,-18 1.97,-17 1.72,-16 1.46,-15 1.24,-14 1.10,-13 1.06,-12 1.17,-11 1.46,-10 1.96,-9 2.67,-8 3.59,-7 4.73,-6 6.04,-5 7.50,-4 9.06,-3 10.66,-2 12.25,-1 13.75,0 15.11,1 16.26,2 17.15,3 17.74,4 18.00,5 17.91,6 17.48,7 16.71,8 15.65,9 14.33,10 12.82,11 11.18,12 9.47,13 7.78,14 6.17,15 4.70,16 3.44,17 2.42,18 1.67,19 1.21,20 1.04,21 1.14,22 1.47,23 2.01,24 2.69,25 3.46,26 4.27,27 5.05,28 5.75,29 6.32,30 6.73,31 6.96,32 7.00,33 6.85,34 6.53,35 6.07,36 5.51,37 4.90,38 4.28,39 3.71,40 3.24,41 2.91,42 2.75,43 2.80,44 3.07,45 3.55,46 4.23,47 5.10,48 6.10,49 7.20,50 8.35,51 9.49,52 10.57,53 11.53,54 -80.54,54 -80.93,53 -81.04,52 -80.89,51 -80.52,50 -79.97,49 -79.29,48 -78.53,47 -77.72,46 -76.92,45 -76.14,44 -75.43,43 -74.80,42 -74.25,41 -73.77,40 -73.37,39 -73.02,38 -72.69,37 -72.36,36 -72.01,35 -71.61,34 -71.14,33 -70.58,32 -69.94,31 -69.21,30 -68.41,29 -67.56,28 -66.67,27 -65.80,26 -64.96,25 -64.21,24 -63.57,23 -63.09,22 -62.79,21 -62.68,20 -62.79,19 -63.12,18 -63.64,17 -64.36,16 -65.23,15 -66.23,14 -67.30,13 -68.42,12 -69.53,11 -70.60,10 -71.58,9 -72.44,8 -73.16,7 -73.73,6 -74.14,5 -74.41,4 -74.54,3 -74.56,2 -74.49,1 -74.39,0 -74.27,-1 -74.17,-2 -74.12,-3 -74.15,-4 -74.26,-5 -74.47,-6 -74.77,-7 -75.14,-8 -75.56,-9 -76.00,-10 -76.42,-11 -76.78,-12 -77.03,-13 -77.14,-14 -77.06,-15 -76.78,-16 -76.27,-17 -75.53,-18 -74.57,-19 -73.39,-20 -72.05,-21 -70.57,-22 -69.02,-23 -67.46,-24 -65.94,-25 -64.55,-26 -63.32,-27 -62.34,-28 -61.63,-29 -61.23,-30 -61.17,-31 -61.44,-32 -62.04,-33 -62.94,-34 -64.10,-35 -65.45,-36 -66.95,-37 -68.52,-38 -70.09,-39 -71.59,-40 -72.96,-41 -74.14,-42 -75.09,-43 -75.77,-44 -76.17,-45 -76.29,-46 -76.14,-47 -75.76,-48 -75.17,-49 -74.44,-50 -73.61,-51 -72.75,-52 -71.92,-53 -71.17,-54Z"/><path fill="#268695" d="M5.34,-54 6.13,-53 6.91,-52 7.63,-51 8.28,-50 8.81,-49 9.21,-48 9.44,-47 9.49,-46 9.36,-45 9.04,-44 8.54,-43 7.87,-42 7.07,-41 6.15,-40 5.16,-39 4.14,-38 3.11,-37 2.12,-36 1.19,-35 0.36,-34 -0.36,-33 -0.95,-32 -1.42,-31 -1.76,-30 -1.98,-29 -2.12,-28 -2.19,-27 -2.22,-26 -2.23,-25 -2.26,-24 -2.33,-23 -2.45,-22 -2.63,-21 -2.88,-20 -3.19,-19 -3.55,-18 -3.93,-17 -4.30,-16 -4.64,-15 -4.90,-14 -5.05,-13 -5.05,-12 -4.87,-11 -4.49,-10 -3.90,-9 -3.09,-8 -2.07,-7 -0.87,-6 0.49,-5 1.97,-4 3.51,-3 5.07,-2 6.57,-1 7.96,0 9.18,1 10.18,2 10.92,3 11.37,4 11.50,5 11.32,6 10.82,7 10.04,8 9.01,9 7.78,10 6.40,11 4.93,12 3.44,13 1.99,14 0.64,15 -0.56,16 -1.57,17 -2.35,18 -2.89,19 -3.18,20 -3.23,21 -3.06,22 -2.71,23 -2.22,24 -1.63,25 -1.00,26 -0.37,27 0.20,28 0.68,29 1.03,30 1.23,31 1.26,32 1.14,33 0.86,34 0.44,35 -0.07,36 -0.64,37 -1.22,38 -1.78,39 -2.27,40 -2.65,41 -2.88,42 -2.94,43 -2.81,44 -2.49,45 -1.98,46 -1.31,47 -0.49,48 0.44,49 1.44,50 2.45,51 3.45,52 4.37,53 5.19,54 -74.20,54 -74.74,53 -75.00,52 -74.99,51 -74.76,50 -74.31,49 -73.71,48 -72.99,47 -72.19,46 -71.36,45 -70.53,44 -69.74,43 -69.01,42 -68.36,41 -67.79,40 -67.31,39 -66.90,38 -66.54,37 -66.23,36 -65.92,35 -65.61,34 -65.27,33 -64.89,32 -64.44,31 -63.93,30 -63.35,29 -62.71,28 -62.03,27 -61.33,26 -60.64,25 -59.98,24 -59.39,23 -58.89,22 -58.52,21 -58.30,20 -58.24,19 -58.35,18 -58.64,17 -59.09,16 -59.70,15 -60.43,14 -61.27,13 -62.17,12 -63.11,11 -64.04,10 -64.94,9 -65.77,8 -66.51,7 -67.14,6 -67.65,5 -68.03,4 -68.31,3 -68.48,2 -68.56,1 -68.59,0 -68.58,-1 -68.57,-2 -68.57,-3 -68.62,-4 -68.71,-5 -68.87,-6 -69.10,-7 -69.38,-8 -69.70,-9 -70.04,-10 -70.38,-11 -70.67,-12 -70.89,-13 -70.99,-14 -70.96,-15 -70.76,-16 -70.37,-17 -69.79,-18 -69.01,-19 -68.05,-20 -66.92,-21 -65.67,-22 -64.33,-23 -62.95,-24 -61.59,-25 -60.30,-26 -59.13,-27 -58.15,-28 -57.39,-29 -56.88,-30 -56.66,-31 -56.74,-32 -57.11,-33 -57.75,-34 -58.63,-35 -59.73,-36 -60.98,-37 -62.32,-38 -63.71,-39 -65.07,-40 -66.34,-41 -67.48,-42 -68.43,-43 -69.16,-44 -69.65,-45 -69.88,-46 -69.87,-47 -69.64,-48 -69.20,-49 -68.61,-50 -67.90,-51 -67.13,-52 -66.36,-53 -65.64,-54Z"/><path fill="#32b5ac" d="M-0.25,-54 0.47,-53 1.14,-52 1.74,-51 2.25,-50 2.63,-49 2.88,-48 2.98,-47 2.93,-46 2.72,-45 2.35,-44 1.86,-43 1.24,-42 0.53,-41 -0.24,-40 -1.05,-39 -1.87,-38 -2.66,-37 -3.40,-36 -4.07,-35 -4.66,-34 -5.16,-33 -5.56,-32 -5.87,-31 -6.11,-30 -6.28,-29 -6.41,-28 -6.53,-27 -6.64,-26 -6.79,-25 -6.98,-24 -7.23,-23 -7.54,-22 -7.92,-21 -8.35,-20 -8.82,-19 -9.32,-18 -9.81,-17 -10.25,-16 -10.62,-15 -10.88,-14 -11.00,-13 -10.95,-12 -10.70,-11 -10.25,-10 -9.58,-9 -8.71,-8 -7.64,-7 -6.41,-6 -5.05,-5 -3.61,-4 -2.13,-3 -0.67,-2 0.71,-1 1.96,0 3.04,1 3.90,2 4.50,3 4.83,4 4.88,5 4.64,6 4.14,7 3.39,8 2.44,9 1.34,10 0.13,11 -1.14,12 -2.40,13 -3.60,14 -4.70,15 -5.65,16 -6.43,17 -7.01,18 -7.38,19 -7.55,20 -7.53,21 -7.35,22 -7.03,23 -6.62,24 -6.15,25 -5.67,26 -5.22,27 -4.84,28 -4.56,29 -4.39,30 -4.36,31 -4.47,32 -4.72,33 -5.08,34 -5.53,35 -6.05,36 -6.60,37 -7.14,38 -7.64,39 -8.05,40 -8.35,41 -8.51,42 -8.51,43 -8.35,44 -8.03,45 -7.55,46 -6.93,47 -6.20,48 -5.38,49 -4.52,50 -3.65,51 -2.80,52 -2.01,53 -1.32,54 -67.69,54 -68.35,53 -68.75,52 -68.90,51 -68.80,50 -68.49,49 -68.00,48 -67.36,47 -66.62,46 -65.82,45 -64.99,44 -64.17,43 -63.38,42 -62.66,41 -62.02,40 -61.46,39 -60.98,38 -60.58,37 -60.24,36 -59.95,35 -59.68,34 -59.42,33 -59.15,32 -58.85,31 -58.50,30 -58.11,29 -57.67,28 -57.18,27 -56.66,26 -56.12,25 -55.58,24 -55.07,23 -54.61,22 -54.22,21 -53.92,20 -53.74,19 -53.69,18 -53.78,17 -54.01,16 -54.37,15 -54.85,14 -55.44,13 -56.11,12 -56.84,11 -57.60,10 -58.37,9 -59.12,8 -59.82,7 -60.46,6 -61.02,5 -61.50,4 -61.88,3 -62.19,2 -62.42,1 -62.60,0 -62.73,-1 -62.83,-2 -62.93,-3 -63.04,-4 -63.17,-5 -63.33,-6 -63.53,-7 -63.76,-8 -64.02,-9 -64.29,-10 -64.54,-11 -64.77,-12 -64.93,-13 -65.01,-14 -64.98,-15 -64.81,-16 -64.50,-17 -64.02,-18 -63.38,-19 -62.58,-20 -61.64,-21 -60.58,-22 -59.43,-23 -58.23,-24 -57.03,-25 -55.87,-26 -54.80,-27 -53.86,-28 -53.09,-29 -52.53,-30 -52.21,-31 -52.13,-32 -52.31,-33 -52.73,-34 -53.37,-35 -54.21,-36 -55.21,-37 -56.32,-38 -57.49,-39 -58.67,-40 -59.80,-41 -60.84,-42 -61.74,-43 -62.47,-44 -63.00,-45 -63.32,-46 -63.42,-47 -63.32,-48 -63.02,-49 -62.58,-50 -62.01,-51 -61.37,-52 -60.70,-53 -60.05,-54Z"/><path fill="#82d388" d="M-5.95,-54 -5.34,-53 -4.80,-52 -4.34,-51 -3.98,-50 -3.74,-49 -3.61,-48 -3.61,-47 -3.74,-46 -3.99,-45 -4.34,-44 -4.79,-43 -5.31,-42 -5.88,-41 -6.48,-40 -7.09,-39 -7.68,-38 -8.23,-37 -8.73,-36 -9.18,-35 -9.56,-34 -9.87,-33 -10.13,-32 -10.34,-31 -10.52,-30 -10.68,-29 -10.84,-28 -11.03,-27 -11.26,-26 -11.54,-25 -11.89,-24 -12.30,-23 -12.78,-22 -13.31,-21 -13.89,-20 -14.48,-19 -15.06,-18 -15.60,-17 -16.08,-16 -16.45,-15 -16.69,-14 -16.76,-13 -16.65,-12 -16.35,-11 -15.84,-10 -15.13,-9 -14.23,-8 -13.16,-7 -11.95,-6 -10.64,-5 -9.28,-4 -7.91,-3 -6.58,-2 -5.34,-1 -4.23,0 -3.29,1 -2.57,2 -2.07,3 -1.82,4 -1.82,5 -2.06,6 -2.53,7 -3.19,8 -4.01,9 -4.95,10 -5.96,11 -7.01,12 -8.03,13 -8.99,14 -9.86,15 -10.59,16 -11.18,17 -11.61,18 -11.87,19 -11.97,20 -11.93,21 -11.77,22 -11.52,23 -11.20,24 -10.87,25 -10.54,26 -10.25,27 -10.04,28 -9.91,29 -9.89,30 -9.99,31 -10.19,32 -10.50,33 -10.90,34 -11.36,35 -11.86,36 -12.37,37 -12.86,38 -13.30,39 -13.65,40 -13.91,41 -14.03,42 -14.03,43 -13.89,44 -13.61,45 -13.20,46 -12.68,47 -12.07,48 -11.39,49 -10.67,50 -9.94,51 -9.23,52 -8.56,53 -7.95,54 -61.06,54 -61.80,53 -62.32,52 -62.60,51 -62.65,50 -62.48,49 -62.13,48 -61.61,47 -60.97,46 -60.24,45 -59.45,44 -58.65,43 -57.86,42 -57.11,41 -56.41,40 -55.79,39 -55.26,38 -54.80,37 -54.43,36 -54.12,35 -53.86,34 -53.64,33 -53.43,32 -53.22,31 -53.00,30 -52.75,29 -52.47,28 -52.15,27 -51.79,26 -51.40,25 -51.00,24 -50.58,23 -50.19,22 -49.82,21 -49.50,20 -49.26,19 -49.09,18 -49.03,17 -49.06,16 -49.21,15 -49.46,14 -49.81,13 -50.24,12 -50.75,11 -51.32,10 -51.92,9 -52.54,8 -53.16,7 -53.75,6 -54.32,5 -54.84,4 -55.31,3 -55.73,2 -56.09,1 -56.41,0 -56.68,-1 -56.93,-2 -57.15,-3 -57.36,-4 -57.58,-5 -57.79,-6 -58.01,-7 -58.24,-8 -58.47,-9 -58.70,-10 -58.90,-11 -59.06,-12 -59.17,-13 -59.21,-14 -59.15,-15 -58.98,-16 -58.70,-17 -58.28,-18 -57.72,-19 -57.04,-20 -56.24,-21 -55.33,-22 -54.35,-23 -53.32,-24 -52.28,-25 -51.25,-26 -50.29,-27 -49.42,-28 -48.69,-29 -48.12,-30 -47.74,-31 -47.56,-32 -47.59,-33 -47.83,-34 -48.27,-35 -48.88,-36 -49.64,-37 -50.51,-38 -51.46,-39 -52.43,-40 -53.39,-41 -54.29,-42 -55.10,-43 -55.77,-44 -56.30,-45 -56.65,-46 -56.82,-47 -56.82,-48 -56.65,-49 -56.35,-50 -55.93,-51 -55.43,-52 -54.89,-53 -54.35,-54Z"/><path fill="#ffe16b" d="M-11.80,-54 -11.33,-53 -10.93,-52 -10.62,-51 -10.40,-50 -10.27,-49 -10.24,-48 -10.31,-47 -10.47,-46 -10.70,-45 -11.00,-44 -11.35,-43 -11.74,-42 -12.14,-41 -12.54,-40 -12.93,-39 -13.29,-38 -13.62,-37 -13.91,-36 -14.16,-35 -14.37,-34 -14.55,-33 -14.71,-32 -14.86,-31 -15.03,-30 -15.22,-29 -15.45,-28 -15.73,-27 -16.07,-26 -16.48,-25 -16.97,-24 -17.52,-23 -18.12,-22 -18.77,-21 -19.43,-20 -20.09,-19 -20.72,-18 -21.28,-17 -21.75,-16 -22.10,-15 -22.30,-14 -22.33,-13 -22.18,-12 -21.84,-11 -21.30,-10 -20.59,-9 -19.71,-8 -18.68,-7 -17.55,-6 -16.34,-5 -15.09,-4 -13.86,-3 -12.67,-2 -11.57,-1 -10.61,0 -9.80,1 -9.18,2 -8.76,3 -8.55,4 -8.54,5 -8.74,6 -9.12,7 -9.65,8 -10.31,9 -11.06,10 -11.86,11 -12.68,12 -13.48,13 -14.23,14 -14.89,15 -15.45,16 -15.89,17 -16.21,18 -16.41,19 -16.48,20 -16.46,21 -16.35,22 -16.18,23 -15.98,24 -15.77,25 -15.58,26 -15.43,27 -15.35,28 -15.34,29 -15.42,30 -15.59,31 -15.85,32 -16.18,33 -16.58,34 -17.02,35 -17.49,36 -17.95,37 -18.40,38 -18.80,39 -19.12,40 -19.37,41 -19.51,42 -19.54,43 -19.46,44 -19.27,45 -18.98,46 -18.59,47 -18.12,48 -17.59,49 -17.01,50 -16.42,51 -15.81,52 -15.23,53 -14.67,54 -54.34,54 -55.14,53 -55.74,52 -56.13,51 -56.31,50 -56.29,49 -56.08,48 -55.71,47 -55.19,46 -54.58,45 -53.88,44 -53.14,43 -52.38,42 -51.64,41 -50.94,40 -50.30,39 -49.72,38 -49.22,37 -48.80,36 -48.46,35 -48.18,34 -47.96,33 -47.78,32 -47.62,31 -47.48,30 -47.33,29 -47.16,28 -46.97,27 -46.75,26 -46.50,25 -46.22,24 -45.92,23 -45.61,22 -45.29,21 -44.99,20 -44.72,19 -44.49,18 -44.32,17 -44.21,16 -44.18,15 -44.22,14 -44.35,13 -44.56,12 -44.85,11 -45.20,10 -45.62,9 -46.07,8 -46.57,7 -47.08,6 -47.60,5 -48.12,4 -48.63,3 -49.12,2 -49.59,1 -50.03,0 -50.44,-1 -50.84,-2 -51.20,-3 -51.55,-4 -51.88,-5 -52.19,-6 -52.49,-7 -52.76,-8 -53.01,-9 -53.23,-10 -53.41,-11 -53.54,-12 -53.60,-13 -53.60,-14 -53.50,-15 -53.31,-16 -53.02,-17 -52.62,-18 -52.11,-19 -51.49,-20 -50.78,-21 -49.99,-22 -49.14,-23 -48.24,-24 -47.33,-25 -46.44,-26 -45.60,-27 -44.82,-28 -44.15,-29 -43.61,-30 -43.22,-31 -42.98,-32 -42.92,-33 -43.02,-34 -43.29,-35 -43.70,-36 -44.25,-37 -44.89,-38 -45.61,-39 -46.37,-40 -47.14,-41 -47.87,-42 -48.54,-43 -49.12,-44 -49.59,-45 -49.92,-46 -50.13,-47 -50.19,-48 -50.12,-49 -49.93,-50 -49.65,-51 -49.30,-52 -48.90,-53 -48.50,-54Z"/><path fill="#fa945d" d="M-17.81,-54 -17.49,-53 -17.24,-52 -17.07,-51 -16.96,-50 -16.93,-49 -16.96,-48 -17.05,-47 -17.19,-46 -17.37,-45 -17.57,-44 -17.78,-43 -18.00,-42 -18.22,-41 -18.41,-40 -18.59,-39 -18.74,-38 -18.87,-37 -18.98,-36 -19.07,-35 -19.16,-34 -19.25,-33 -19.36,-32 -19.50,-31 -19.68,-30 -19.92,-29 -20.23,-28 -20.61,-27 -21.06,-26 -21.58,-25 -22.18,-24 -22.83,-23 -23.52,-22 -24.23,-21 -24.94,-20 -25.63,-19 -26.26,-18 -26.81,-17 -27.25,-16 -27.56,-15 -27.73,-14 -27.73,-13 -27.56,-12 -27.21,-11 -26.69,-10 -26.02,-9 -25.20,-8 -24.27,-7 -23.25,-6 -22.17,-5 -21.07,-4 -19.98,-3 -18.94,-2 -17.99,-1 -17.15,0 -16.44,1 -15.88,2 -15.50,3 -15.28,4 -15.23,5 -15.34,6 -15.59,7 -15.97,8 -16.44,9 -16.99,10 -17.58,11 -18.19,12 -18.78,13 -19.34,14 -19.84,15 -20.27,16 -20.61,17 -20.87,18 -21.04,19 -21.13,20 -21.15,21 -21.11,22 -21.03,23 -20.94,24 -20.84,25 -20.76,26 -20.72,27 -20.72,28 -20.79,29 -20.92,30 -21.12,31 -21.38,32 -21.71,33 -22.08,34 -22.49,35 -22.93,36 -23.36,37 -23.78,38 -24.17,39 -24.51,40 -24.78,41 -24.98,42 -25.10,43 -25.13,44 -25.07,45 -24.91,46 -24.67,47 -24.36,48 -23.97,49 -23.52,50 -23.03,51 -22.51,52 -21.96,53 -21.41,54 -47.60,54 -48.40,53 -49.04,52 -49.51,51 -49.80,50 -49.91,49 -49.84,48 -49.62,47 -49.26,46 -48.78,45 -48.21,44 -47.58,43 -46.91,42 -46.23,41 -45.56,40 -44.92,39 -44.34,38 -43.82,37 -43.37,36 -42.99,35 -42.68,34 -42.43,33 -42.24,32 -42.09,31 -41.98,30 -41.88,29 -41.79,28 -41.69,27 -41.57,26 -41.43,25 -41.26,24 -41.07,23 -40.84,22 -40.60,21 -40.35,20 -40.08,19 -39.83,18 -39.60,17 -39.39,16 -39.22,15 -39.11,14 -39.05,13 -39.06,12 -39.13,11 -39.28,10 -39.49,9 -39.76,8 -40.09,7 -40.48,6 -40.92,5 -41.39,4 -41.89,3 -42.41,2 -42.95,1 -43.49,0 -44.03,-1 -44.56,-2 -45.08,-3 -45.58,-4 -46.05,-5 -46.50,-6 -46.90,-7 -47.27,-8 -47.58,-9 -47.84,-10 -48.04,-11 -48.16,-12 -48.21,-13 -48.17,-14 -48.04,-15 -47.81,-16 -47.49,-17 -47.08,-18 -46.57,-19 -45.98,-20 -45.32,-21 -44.60,-22 -43.83,-23 -43.03,-24 -42.24,-25 -41.46,-26 -40.72,-27 -40.04,-28 -39.45,-29 -38.96,-30 -38.58,-31 -38.33,-32 -38.22,-33 -38.23,-34 -38.37,-35 -38.63,-36 -39.00,-37 -39.45,-38 -39.95,-39 -40.50,-40 -41.06,-41 -41.60,-42 -42.11,-43 -42.55,-44 -42.92,-45 -43.20,-46 -43.38,-47 -43.47,-48 -43.46,-49 -43.36,-50 -43.20,-51 -42.98,-52 -42.74,-53 -42.48,-54Z"/><path fill="#eb6460" d="M-24.01,-54 -23.84,-53 -23.73,-52 -23.67,-51 -23.65,-50 -23.67,-49 -23.72,-48 -23.78,-47 -23.86,-46 -23.93,-45 -24.00,-44 -24.06,-43 -24.10,-42 -24.11,-41 -24.11,-40 -24.09,-39 -24.06,-38 -24.02,-37 -23.99,-36 -23.97,-35 -23.97,-34 -24.02,-33 -24.12,-32 -24.28,-31 -24.50,-30 -24.81,-29 -25.19,-28 -25.66,-27 -26.20,-26 -26.80,-25 -27.47,-24 -28.18,-23 -28.91,-22 -29.65,-21 -30.36,-20 -31.03,-19 -31.64,-18 -32.16,-17 -32.57,-16 -32.85,-15 -32.99,-14 -32.99,-13 -32.83,-12 -32.52,-11 -32.06,-10 -31.47,-9 -30.77,-8 -29.96,-7 -29.08,-6 -28.16,-5 -27.22,-4 -26.29,-3 -25.39,-2 -24.56,-1 -23.81,0 -23.17,1 -22.64,2 -22.24,3 -21.97,4 -21.83,5 -21.81,6 -21.91,7 -22.11,8 -22.39,9 -22.74,10 -23.13,11 -23.55,12 -23.97,13 -24.38,14 -24.76,15 -25.10,16 -25.39,17 -25.63,18 -25.81,19 -25.94,20 -26.01,21 -26.05,22 -26.06,23 -26.05,24 -26.04,25 -26.04,26 -26.06,27 -26.11,28 -26.20,29 -26.34,30 -26.53,31 -26.77,32 -27.07,33 -27.41,34 -27.79,35 -28.20,36 -28.62,37 -29.05,38 -29.46,39 -29.86,40 -30.21,41 -30.52,42 -30.76,43 -30.93,44 -31.02,45 -31.02,46 -30.94,47 -30.77,48 -30.51,49 -30.17,50 -29.75,51 -29.26,52 -28.71,53 -28.11,54 -40.90,54 -41.65,53 -42.29,52 -42.79,51 -43.15,50 -43.36,49 -43.43,48 -43.35,47 -43.15,46 -42.83,45 -42.41,44 -41.92,43 -41.38,42 -40.80,41 -40.21,40 -39.63,39 -39.07,38 -38.56,37 -38.10,36 -37.69,35 -37.35,34 -37.07,33 -36.85,32 -36.68,31 -36.56,30 -36.47,29 -36.40,28 -36.35,27 -36.30,26 -36.23,25 -36.15,24 -36.04,23 -35.90,22 -35.74,21 -35.54,20 -35.32,19 -35.07,18 -34.81,17 -34.55,16 -34.30,15 -34.07,14 -33.86,13 -33.70,12 -33.58,11 -33.53,10 -33.54,9 -33.62,8 -33.77,7 -34.01,6 -34.32,5 -34.70,4 -35.15,3 -35.66,2 -36.22,1 -36.82,0 -37.46,-1 -38.11,-2 -38.77,-3 -39.42,-4 -40.06,-5 -40.66,-6 -41.21,-7 -41.70,-8 -42.13,-9 -42.47,-10 -42.73,-11 -42.89,-12 -42.95,-13 -42.90,-14 -42.75,-15 -42.49,-16 -42.14,-17 -41.70,-18 -41.17,-19 -40.57,-20 -39.91,-21 -39.20,-22 -38.48,-23 -37.74,-24 -37.02,-25 -36.32,-26 -35.67,-27 -35.08,-28 -34.56,-29 -34.14,-30 -33.80,-31 -33.57,-32 -33.44,-33 -33.41,-34 -33.48,-35 -33.63,-36 -33.85,-37 -34.13,-38 -34.45,-39 -34.80,-40 -35.16,-41 -35.51,-42 -35.83,-43 -36.12,-44 -36.35,-45 -36.53,-46 -36.65,-47 -36.71,-48 -36.72,-49 -36.68,-50 -36.60,-51 -36.50,-52 -36.39,-53 -36.29,-54Z"/></g><use href="#storm" x="-216"/><use href="#storm" x="216"/>
+</g></g></g>
+<g class="emblem">
+<circle cx="56" cy="52" r="45" fill="none" stroke="#94acb7" stroke-width="7"/>
+<g class="sprinkle"><path class="streak" style="animation-duration:1.1s;animation-delay:-0.13s" d="M71 33l-2 6"/><path class="streak" style="animation-duration:1.1540000000000001s;animation-delay:-0.447s" d="M88 33l-2 7"/><path class="streak" style="animation-duration:1.2080000000000002s;animation-delay:-0.764s" d="M105 33l-2 8"/><path class="streak" style="animation-duration:1.1s;animation-delay:-1.081s" d="M77 33l-2 9"/></g><g class="downpour"><path class="streak" style="animation-duration:0.49s;animation-delay:-0.13s" d="M66 33l-2 6"/><path class="streak" style="animation-duration:0.544s;animation-delay:-0.447s" d="M83 33l-2 7"/><path class="streak" style="animation-duration:0.598s;animation-delay:-0.764s" d="M100 33l-2 8"/><path class="streak" style="animation-duration:0.49s;animation-delay:-1.081s" d="M72 33l-2 9"/><path class="streak" style="animation-duration:0.544s;animation-delay:-1.3980000000000001s" d="M89 33l-2 6"/><path class="streak" style="animation-duration:0.598s;animation-delay:-1.7149999999999999s" d="M106 33l-2 7"/><path class="streak" style="animation-duration:0.49s;animation-delay:-2.032s" d="M78 33l-2 8"/><path class="streak" style="animation-duration:0.544s;animation-delay:-2.3489999999999998s" d="M95 33l-2 9"/><path class="streak" style="animation-duration:0.598s;animation-delay:-2.666s" d="M67 33l-2 6"/><path class="streak" style="animation-duration:0.49s;animation-delay:-2.983s" d="M84 33l-2 7"/><path class="streak" style="animation-duration:0.544s;animation-delay:-3.3s" d="M101 33l-2 8"/><path class="streak" style="animation-duration:0.598s;animation-delay:-3.617s" d="M73 33l-2 9"/><path class="streak" style="animation-duration:0.49s;animation-delay:-3.934s" d="M90 33l-2 6"/></g>
+<g class="hail"><circle cx="81" cy="33" r="2.7"/><circle cx="95" cy="33" r="3" style="animation-delay:-.24s"/><circle cx="103" cy="33" r="2.4" style="animation-delay:-.48s"/></g>
+<circle cx="56" cy="52" r="20" fill="#0b141a" opacity=".78"/>
+<circle class="beacon" cx="56" cy="52" r="19" fill="none" stroke="#ffe16b" stroke-width="3"/>
+<g transform="translate(56 52) scale(2.72) translate(-18.5 -21)"><g stroke="#ffe16b" stroke-width="1.5">
+  <circle class="logoPulse" cx="18.5" cy="21" r="7" opacity="0"/>
+  <circle cx="18.5" cy="21" r="7" opacity=".48"/>
+ </g>
+ <circle cx="18.5" cy="21" r="4.2" fill="#ffe16b"/>
+ <path transform="translate(28.5 9)" fill="#f0f6fa" stroke="#0b141a" stroke-width="1.6" paint-order="stroke" d="M-5 5a4.4 4.4 0 0 1-.4-8.8A6 6 0 0 1 6-3a4 4 0 0 1 0 8Z"/>
+</g></g>
+</svg>
+<h1>Stormento</h1>
+<p>Coming soon</p>
+</main>
+<footer>Developed by Yogesh Patel</footer>
+<script>const $=s=>document.querySelector(s)
+const paths={
+sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+moon:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z',arrow:'M4 12h16m-6-6 6 6-6 6',right:'m9 6 6 6-6 6',
+lock:'M6 10h12a1 1 0 0 1 1 1v9H5v-9a1 1 0 0 1 1-1Zm2 0V7a4 4 0 1 1 8 0v3m-4 4v2',
+key:'M13 11a6 6 0 1 0-2-2L3 17v4h4v-3h3v-3l3-3ZM17 7h.01',
+exit:'M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5',
+user:'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 20v-1a7 6 0 0 1 11-5m0 4 2 2 5-6',
+check:'m5 12 4 4L19 6',map:'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2ZM9 3v15m6-12v15'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+const canvas=$('#terrain'),c=canvas.getContext('2d')
+const skyCanvas=$('#sky'),skyCtx=skyCanvas.getContext('2d')
+let phase=0,travel,stars=[]
+const clamp=x=>Math.max(0,Math.min(1,x))
+const ease=x=>x*x*(3-2*x)
+function paintSky(){
+ const w=innerWidth,h=innerHeight,g=skyCtx
+ const light=ease(phase),dusk=Math.sin(Math.PI*phase)**4
+ const gradient=g.createLinearGradient(0,0,0,h*.747)
+ const night=[0x061422,0x102d45,0x22516a,0x5488a0,0xe6ba9a]
+ const noon=[0xb2d6e7,0x8fc5df,0xb1d7e4,0xdff0ed,0xfff4d6]
+ const sunset=[0x283654,0x736488,0xdc8975,0xffc580,0xffdfa3]
+ night.forEach((color,i)=>{
+  const rgb=[16,8,0].map(shift=>{
+   const channel=x=>(x>>shift)&255
+   const base=channel(color)*(1-light)+channel(noon[i])*light
+   return Math.round(base*(1-dusk)+channel(sunset[i])*dusk)
+  })
+  gradient.addColorStop(i/4,'rgb('+rgb.join(',')+')')
+ })
+ g.fillStyle=gradient;g.fillRect(0,0,w,h)
+ const sparkle=1-ease(clamp(phase*2.4))
+ if(sparkle){
+  g.fillStyle='#ebf8ff'
+  for(const [x,y,r,a] of stars){
+   g.globalAlpha=a*sparkle;g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill()
+  }
+  g.globalAlpha=1
+ }
+ // Both discs remain opaque. The terrain painted above them masks each set and rise.
+ for(const sun of [false,true]){
+  const t=clamp((sun?1-phase:phase)/.66)
+  const r=w<700?Math.min(w*.046,h*.055):Math.min(w*.04,h*.047)
+  const edge=(w<700 && !document.body.classList.contains('landing')) ? .169 : .105
+  const across=.195-edge*Math.sin(t*Math.PI/2)
+  const x=w*(sun?across:1-across),top=w<700?.185:.22
+  const y=h*(top+(.76-top)*(1-Math.cos(t*Math.PI/2)))
+  g.globalAlpha=1-ease(clamp((t-.78)/.22))
+  const halo=g.createRadialGradient(x,y,r,x,y,r*5)
+  halo.addColorStop(0,sun?'#fff2a799':'#fff7c955')
+  halo.addColorStop(.4,sun?'#ffea9840':'#fff6c61a')
+  halo.addColorStop(1,'#ffd87d00')
+  g.fillStyle=halo;g.fillRect(x-r*5,y-r*5,r*10,r*10)
+  g.globalAlpha=1
+  g.fillStyle=sun?'#fffce4':'#fff2ba';g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill()
+ }
+}
+
+let day=false,previous
+function landscape(){if(!innerWidth || !innerHeight)return;
+const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2),horizon=h*.747
+skyCanvas.width=w*d;skyCanvas.height=h*d;skyCtx.scale(d,d);stars=[]
+canvas.width=w*d;canvas.height=h*d;c.scale(d,d)
+let seed=9427
+const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+const grad=(a,b,colors)=>{let g=c.createLinearGradient(0,a,0,b);colors.forEach((x,i)=>g.addColorStop(i/(colors.length-1),x));return g}
+const fill=(style,x,y,W,H)=>{c.fillStyle=style;c.fillRect(x,y,W,H)}
+document.querySelectorAll('.twinkle').forEach(star=>star.remove())
+for(let i=0;i<w*.32;i++){
+ const x=w*rnd(),y=h*.5*rnd(),radius=.25+rnd()*.85,alpha=rnd()*.75
+ stars.push([x,y,radius,alpha])
+ if(day)continue
+ if(y>h*.34 || radius<.62 || alpha<.15 || alpha>.62 || i%2 ||
+    Math.hypot(x-w*.805,y-h*(w<700?.185:.22))<w*.06)continue
+ const star=document.createElement('i')
+ star.className='twinkle'
+ star.setAttribute('aria-hidden','true')
+ star.style.cssText=`left:${x}px;top:${y}px;animation-duration:${5+radius*3+i%4}s;animation-delay:-${(x+y)%10}s`
+ canvas.after(star)
+}
+paintSky()
+const sx=w*(day?.195:.805)
+for(let i=0;i<45;i++){
+ let x=rnd()*w,y=(.17+.47*rnd())*h,ww=w*(.05+rnd()*.23),hh=h*(.002+rnd()*.009)
+ c.save();c.translate(x,y);c.scale(ww,hh)
+ let g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,day?'#ffffff55':'#f6dfd61c');g.addColorStop(1,'#fffbef00')
+ fill(g,-1,-1,2,2);c.restore()
+}
+let sky=day?['#9dbcd0','#739eb6','#507f99','#345d73','#163e54']:['#52758b','#365a72','#23465d','#143347','#092436']
+function forest(x,y,size,color){
+ c.beginPath();c.moveTo(x,y-size)
+ for(let j=1;j<=10;j++){let a=size*j/10;c.lineTo(x+a*(.13+rnd()*.09),y-size+a);c.lineTo(x+a*.07,y-size+a*.86)}
+ c.lineTo(x,y+size*.07)
+ for(let j=10;j>0;j--){let a=size*j/10;c.lineTo(x-a*(.13+rnd()*.09),y-size+a);c.lineTo(x-a*.07,y-size+a*.86)}
+ c.fillStyle=color;c.fill()
+}
+const landing=document.body.classList.contains('landing')
+sky.forEach((color,i)=>{
+ let v=[],noise=Array.from({length:1700},rnd)
+ for(let x=0;x<=w;x++){
+ let t=x/w,rough=0
+ for(let j=0;j<9;j++){let u=t*5*2**j,a=Math.floor(u);rough+=((noise[a%1600]-.5)*(1-u+a)+(noise[(a+1)%1600]-.5)*(u-a))*.103/1.65**j}
+ let y=h*(.45+.06*i+.065*Math.sin(t*8+4*i)+rough+.075*Math.sin(Math.PI*t))
+ if(landing)y=horizon-(horizon-y)*(.4+.6*Math.pow(Math.abs(2*t-1),2))
+ v.push(y)
+ }
+ c.beginPath();c.moveTo(0,horizon);v.forEach((y,x)=>c.lineTo(x,y));c.lineTo(w,horizon);c.closePath()
+ c.fillStyle=grad(Math.min(...v),horizon,[color,color, i<3?(day?'#bad2da':'#7392a0'):color]);c.fill()
+ if(i<2){
+  // Distant pines along the skyline, independent of the foreground seed.
+  const saved=seed
+  for(let x=0;x<w;x+=1.3)forest(x,v[Math.floor(x)]+1,1+rnd()**2*Math.min(14,h*.022),color)
+  seed=saved
+ }
+ if(i>1)for(let x=0;x<w;x+=1.4)forest(x,v[Math.floor(x)]+1,Math.pow(i-1,2)*(.5+rnd()*2.7),color)
+})
+const lake=grad(horizon,h,day?['#9dbed1','#477289','#14374c']:['#41677a','#143247','#041220'])
+fill(lake,0,horizon,w,h-horizon)
+for(let i=0;i<4200;i++){let x=rnd()*w,y=rnd(),len=1+rnd()*w*.045;let bright=rnd()>.5;fill(Math.abs(x-sx)<rnd()*w*.08?'#ffebb233':bright?'#d1ebff13':'#08203727',x,horizon+(h-horizon)*y,len,.3+rnd())}
+for(let layer=0;layer<2;layer++){
+ let color=day?['#244659','#102e42'][layer]:['#081e2e','#03131f'][layer]
+ for(let x=0;x<=w;x++){
+ let t=x/w,y=h*(.91+.14*layer-.23*(Math.abs(t-.5)*2)**2+.045*Math.sin(8*t+layer))
+ fill(color,x,y,1.4,h-y)
+ if(rnd()<.37)forest(x,y+3,(.018+rnd()**3*.12)*h*(Math.abs(t-.5)*2)**2,color)
+ }
+}
+}
+
+window.motion=stop=>document.documentElement.classList.toggle('paused',stop)
+
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+function setMotion(stop){
+ if(stop && previous){clearSky();phase=Number(day);paintSky()}
+ window.motion(stop)
+ const label=stop?'Play motion':'Pause motion'
+ $('#motion').title=label
+ $('#motion').setAttribute('aria-label',label)
+ paths.motion=stop?'M7 4v16l13-8Z':'M8 5v14M16 5v14'
+ $('#motion').innerHTML=icon('motion')
+}
+$('#motion').onclick=()=>setMotion(!document.documentElement.classList.contains('paused'))
+reduced.onchange=()=>setMotion(reduced.matches)
+setMotion(reduced.matches)
+function draw(){document.documentElement.classList.toggle('light',day);$('#theme').innerHTML=icon(day?'moon':'sun');$('#theme').setAttribute('aria-label',day?'Switch to dark theme':'Switch to light theme');landscape()}
+function clearSky(){
+ cancelAnimationFrame(travel)
+ previous?.remove();previous=null
+}
+$('#theme').onclick=()=>{
+ clearSky()
+ const animate=!document.documentElement.classList.contains('paused')
+ if(animate){
+  previous=canvas.cloneNode()
+  previous.removeAttribute('id')
+  previous.style.opacity=1
+  previous.getContext('2d').drawImage(canvas,0,0)
+  canvas.after(previous)
+ }
+ day=!day
+ const start=phase,target=Number(day)
+ if(!animate)phase=target
+ draw()
+ if(!animate)return
+ const began=performance.now(),duration=Math.max(1,3000*Math.abs(target-start))
+ function tick(now){
+  const progress=clamp((now-began)/duration)
+  phase=start+(target-start)*progress
+  paintSky()
+  previous.style.opacity=1-ease(progress)
+  if(progress<1)travel=requestAnimationFrame(tick)
+  else clearSky()
+ }
+ travel=requestAnimationFrame(tick)
+}
+let frame;window.onresize=()=>{clearSky();phase=Number(day);cancelAnimationFrame(frame);frame=requestAnimationFrame(landscape)}
+draw()
+$('.actions').hidden=false
+</script>
+</body></html>
