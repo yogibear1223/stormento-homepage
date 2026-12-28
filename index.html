@@ -23,9 +23,7 @@ main{text-align:center;padding:clamp(24px,8svh,76px) 0 24svh;text-shadow:0 2px 1
 main .hero{display:block;width:clamp(86px,min(30vw,19svh),170px);height:auto;overflow:visible;margin:0 auto clamp(10px,2vh,22px);filter:drop-shadow(0 6px 15px #06192733)}
 h1{font-weight:750;letter-spacing:-.048em;font-size:clamp(42px,min(15vw,11svh),100px);line-height:1.05;margin:0}
 p{font-size:clamp(18px,2.25vw,25px);letter-spacing:.07em;margin:clamp(12px,2vh,22px) 0 0}
-html:not(.light) main::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 48% 31% at 50% 49%,#04223c70,transparent);pointer-events:none}
 .light body{color:#102a3b}
-.light main{text-shadow:0 1px 12px #fff9}
 .light button{background:#f7fcffcc;border-color:#21496433}
 .light button:hover{background:white}
 @media(orientation:landscape) and (max-height:480px){main{padding:8px 0 66px}footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}p{margin-top:7px}main .hero{width:22svh}h1{font-size:14svh}}
@@ -33,7 +31,7 @@ html:not(.light) main::before{content:'';position:fixed;inset:0;z-index:-1;backg
 .cloudlet{animation:float 9s ease-in-out infinite alternate}
 .drop{animation:fall 2.4s ease-in infinite;stroke:#90daf7;stroke-width:2.6;stroke-linecap:round}
 .mist{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 25% .7% at 26% 16%,#d4eeff22,transparent),radial-gradient(ellipse 27% 1% at 72% 21%,#ffefd827,transparent),radial-gradient(ellipse 20% .5% at 73% 22%,#ffeecd22,transparent);animation:drift 35s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+@keyframes drift{from{transform:translate3d(-9%,0,0)}to{transform:translate3d(9%,0,0)}}
 @keyframes float{from{transform:translate(-3px,1px)}to{transform:translate(3px,-2px)}}
 @keyframes fall{0%{opacity:0;transform:translate(2px,-4px)}28%,60%{opacity:.95}100%{opacity:0;transform:translate(-5px,11px)}}
 .paused *{animation-play-state:paused!important}
@@ -53,13 +51,18 @@ html:not(.light) main::before{content:'';position:fixed;inset:0;z-index:-1;backg
 @keyframes starlight{0%,65%,100%{opacity:0}26%{opacity:.56}46%{opacity:.13}54%{opacity:.2}}
 
 #sky{z-index:-2}
+.skyShade{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 48% 31% at 50% 49%,#04223c70,transparent);pointer-events:none}
+.mist{will-change:transform}
+.brand,.landing main{color:color-mix(in srgb,#f6fafb,#102a3b var(--ink-shift,0%));
+ text-shadow:0 1px 3px rgb(3 19 31 / var(--twilight,0)),0 1px 12px color-mix(in srgb,#061927cc,#ffffffee var(--ink-shift,0%))}
+
 .twinkle{z-index:-2}
 .hail{animation:ice var(--cycle) linear infinite}
 @keyframes ice{0%,15%,100%{opacity:1}24%,94%{opacity:0}}
 .hail circle{fill:#f0fbff;stroke:#548eac;stroke-width:.7;animation:pour .72s linear infinite}
 
-</style></head>
-<body class="landing"><canvas id="sky" aria-hidden="true"></canvas><canvas id="terrain" aria-hidden="true"></canvas><div class="mist"></div>
+footer{line-height:1.45}</style></head>
+<body class="landing"><canvas id="sky" aria-hidden="true"></canvas><canvas id="terrain" aria-hidden="true"></canvas><div class="mist"></div><div class="skyShade" aria-hidden="true"></div>
 <div class="actions" hidden><button id="motion" class="glass"></button><button id="theme" class="glass"></button></div>
 <main><svg class="hero" aria-hidden="true" viewBox="2 -6 116 112">
 <defs><clipPath id="disc"><circle cx="56" cy="52" r="45"/></clipPath>
@@ -86,7 +89,7 @@ html:not(.light) main::before{content:'';position:fixed;inset:0;z-index:-1;backg
 <h1>Stormento</h1>
 <p>Coming soon</p>
 </main>
-<footer>Developed by Yogesh Patel</footer>
+<footer><div class="creditLines">© 2026 Stormento. All rights reserved.<br>Developed by Yogesh Patel</div></footer>
 <script>const $=s=>document.querySelector(s)
 const paths={
 sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
@@ -97,14 +100,72 @@ exit:'M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5',
 user:'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 20v-1a7 6 0 0 1 11-5m0 4 2 2 5-6',
 check:'m5 12 4 4L19 6',map:'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2ZM9 3v15m6-12v15'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
-const canvas=$('#terrain'),c=canvas.getContext('2d')
+const canvas=$('#terrain')
 const skyCanvas=$('#sky'),skyCtx=skyCanvas.getContext('2d')
-let phase=0,travel,stars=[]
+// Keep both seeded landscapes intact while the sky moves behind them.
+const daylight=canvas.cloneNode()
+daylight.id='daylight'
+canvas.after(daylight)
+const shade=$('.skyShade')
+const headerBrand=$('.brand')
+const card=$('article.glass')
+const lettering=headerBrand || $('main')
+const skyAnchor=.195
+let phase=0,travel,stars=[],day=false,departingSun=false
 const clamp=x=>Math.max(0,Math.min(1,x))
 const ease=x=>x*x*(3-2*x)
+let rising,setting
+// Measure distance in screen pixels once per layout. Equal angle increments
+// on the steep part of the arc otherwise make the last few frames jump.
+function preparePaths(w,h){
+ const top=w<700?.185:.22
+ const peak=Math.max(.09,top-.115)
+ const edge=.445
+ const rest=Math.asin((.5-skyAnchor)/edge)
+ const set=Math.PI/2
+ // Steepen the arc near the forest so both lights sink completely out of sight.
+ const bend=(1-Math.cos(rest))
+ const slope=(top-peak-(.76-peak)*bend*bend)/(bend*(1-bend))
+ function path(from,to){
+  const points=[]
+  let length=0
+  for(let i=0;i<=100;i++){
+   const arc=from+(to-from)*i/100
+   const drop=1-Math.cos(arc)
+   const x=w*(.5+edge*Math.sin(arc))
+   const y=h*(peak+slope*drop*(1-drop)+(.76-peak)*drop*drop)
+   if(i)length+=Math.hypot(x-points[i-1].x,y-points[i-1].y)
+   points.push({x,y,length})
+  }
+  return progress=>{
+   const distance=progress*length
+   let i=1
+   while(points[i].length<distance)i++
+   const a=points[i-1],b=points[i],t=(distance-a.length)/(b.length-a.length)
+   return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}
+  }
+ }
+ setting=path(-rest,set)
+ rising=path(-set,-rest)
+}
 function paintSky(){
  const w=innerWidth,h=innerHeight,g=skyCtx
  const light=ease(phase),dusk=Math.sin(Math.PI*phase)**4
+ daylight.style.opacity=light
+ if(card){
+  // Ease through twilight. Keep the text crossover brief for readability.
+  const surface=ease(clamp((phase-.30)/.40))
+  const copy=ease(clamp((surface-.29)/.22))
+  card.style.setProperty('--surface',100*surface+'%')
+  card.style.setProperty('--copy',100*copy+'%')
+  card.style.setProperty('--boost',100*ease(clamp(1-Math.abs(surface-.45)/.4))+'%')
+  card.style.colorScheme=copy<.5?'dark':'light'
+ }
+ // The horizon brightens before the upper sky behind the account header.
+ const ink=ease(clamp((phase-(headerBrand ? .54 : .24))/.24))
+ lettering.style.setProperty('--ink-shift',100*ink+'%')
+ lettering.style.setProperty('--twilight',3.6*ink*(1-ink))
+ shade.style.opacity=1-light
  const gradient=g.createLinearGradient(0,0,0,h*.747)
  const night=[0x061422,0x102d45,0x22516a,0x5488a0,0xe6ba9a]
  const noon=[0xb2d6e7,0x8fc5df,0xb1d7e4,0xdff0ed,0xfff4d6]
@@ -126,49 +187,57 @@ function paintSky(){
   }
   g.globalAlpha=1
  }
- // Both discs remain opaque. The terrain painted above them masks each set and rise.
- for(const sun of [false,true]){
-  const t=clamp((sun?1-phase:phase)/.66)
-  const r=w<700?Math.min(w*.046,h*.055):Math.min(w*.04,h*.047)
-  const edge=(w<700 && !document.body.classList.contains('landing')) ? .169 : .105
-  const across=.195-edge*Math.sin(t*Math.PI/2)
-  const x=w*(sun?across:1-across),top=w<700?.185:.22
-  const y=h*(top+(.76-top)*(1-Math.cos(t*Math.PI/2)))
-  g.globalAlpha=1-ease(clamp((t-.78)/.22))
+ // Each switch sends the current light westward and brings its successor
+ // up on the left. Keep the original departure on interrupted transitions.
+ const journey=departingSun ? 1-phase : phase
+ const r=w<700?Math.min(w*.046,h*.055):Math.min(w*.04,h*.047)
+ for(const incoming of [false,true]){
+  const sun=incoming ? !departingSun : departingSun
+  // Give each leg its own Easy Ease, including the handoff behind the ridge.
+  const t=incoming ? clamp((journey-.44)/.56) : clamp(journey/.72)
+  if(incoming ? t===0 : t===1)continue
+  const {x,y}=(incoming ? rising : setting)(ease(t))
+  g.globalAlpha=1-ease(clamp((y/h-.43)/.33))
   const halo=g.createRadialGradient(x,y,r,x,y,r*5)
-  halo.addColorStop(0,sun?'#fff2a799':'#fff7c955')
-  halo.addColorStop(.4,sun?'#ffea9840':'#fff6c61a')
-  halo.addColorStop(1,'#ffd87d00')
+  halo.addColorStop(0,sun?'#fff2a799':'#d8e6ff50')
+  halo.addColorStop(.4,sun?'#ffea9840':'#c1dbff18')
+  halo.addColorStop(1,sun?'#ffd87d00':'#bbd8ff00')
   g.fillStyle=halo;g.fillRect(x-r*5,y-r*5,r*10,r*10)
   g.globalAlpha=1
-  g.fillStyle=sun?'#fffce4':'#fff2ba';g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill()
+  g.fillStyle=sun?'#fffce4':'#e1e6eb';g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill()
  }
 }
 
-let day=false,previous
-function landscape(){if(!innerWidth || !innerHeight)return;
+
+function landscape(){
+ if(!innerWidth || !innerHeight)return
 const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2),horizon=h*.747
+preparePaths(w,h)
 skyCanvas.width=w*d;skyCanvas.height=h*d;skyCtx.scale(d,d);stars=[]
-canvas.width=w*d;canvas.height=h*d;c.scale(d,d)
+document.querySelectorAll('.twinkle').forEach(star=>star.remove())
+for(const day of [false,true])paintTerrain(day,w,h,d,horizon)
+paintSky()
+}
+function paintTerrain(day,w,h,d,horizon){
+const layer=day?daylight:canvas,c=layer.getContext('2d')
+layer.width=w*d;layer.height=h*d;c.scale(d,d)
 let seed=9427
 const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
 const grad=(a,b,colors)=>{let g=c.createLinearGradient(0,a,0,b);colors.forEach((x,i)=>g.addColorStop(i/(colors.length-1),x));return g}
 const fill=(style,x,y,W,H)=>{c.fillStyle=style;c.fillRect(x,y,W,H)}
-document.querySelectorAll('.twinkle').forEach(star=>star.remove())
 for(let i=0;i<w*.32;i++){
  const x=w*rnd(),y=h*.5*rnd(),radius=.25+rnd()*.85,alpha=rnd()*.75
- stars.push([x,y,radius,alpha])
  if(day)continue
+ stars.push([x,y,radius,alpha])
  if(y>h*.34 || radius<.62 || alpha<.15 || alpha>.62 || i%2 ||
-    Math.hypot(x-w*.805,y-h*(w<700?.185:.22))<w*.06)continue
+    Math.hypot(x-w*skyAnchor,y-h*(w<700?.185:.22))<w*.06)continue
  const star=document.createElement('i')
  star.className='twinkle'
  star.setAttribute('aria-hidden','true')
  star.style.cssText=`left:${x}px;top:${y}px;animation-duration:${5+radius*3+i%4}s;animation-delay:-${(x+y)%10}s`
  canvas.after(star)
 }
-paintSky()
-const sx=w*(day?.195:.805)
+const sx=w*skyAnchor
 for(let i=0;i<45;i++){
  let x=rnd()*w,y=(.17+.47*rnd())*h,ww=w*(.05+rnd()*.23),hh=h*(.002+rnd()*.009)
  c.save();c.translate(x,y);c.scale(ww,hh)
@@ -183,14 +252,13 @@ function forest(x,y,size,color){
  for(let j=10;j>0;j--){let a=size*j/10;c.lineTo(x-a*(.13+rnd()*.09),y-size+a);c.lineTo(x-a*.07,y-size+a*.86)}
  c.fillStyle=color;c.fill()
 }
-const landing=document.body.classList.contains('landing')
 sky.forEach((color,i)=>{
  let v=[],noise=Array.from({length:1700},rnd)
  for(let x=0;x<=w;x++){
  let t=x/w,rough=0
  for(let j=0;j<9;j++){let u=t*5*2**j,a=Math.floor(u);rough+=((noise[a%1600]-.5)*(1-u+a)+(noise[(a+1)%1600]-.5)*(u-a))*.103/1.65**j}
  let y=h*(.45+.06*i+.065*Math.sin(t*8+4*i)+rough+.075*Math.sin(Math.PI*t))
- if(landing)y=horizon-(horizon-y)*(.4+.6*Math.pow(Math.abs(2*t-1),2))
+ y=horizon-(horizon-y)*(.4+.6*Math.pow(Math.abs(2*t-1),2))
  v.push(y)
  }
  c.beginPath();c.moveTo(0,horizon);v.forEach((y,x)=>c.lineTo(x,y));c.lineTo(w,horizon);c.closePath()
@@ -205,7 +273,7 @@ sky.forEach((color,i)=>{
 })
 const lake=grad(horizon,h,day?['#9dbed1','#477289','#14374c']:['#41677a','#143247','#041220'])
 fill(lake,0,horizon,w,h-horizon)
-for(let i=0;i<4200;i++){let x=rnd()*w,y=rnd(),len=1+rnd()*w*.045;let bright=rnd()>.5;fill(Math.abs(x-sx)<rnd()*w*.08?'#ffebb233':bright?'#d1ebff13':'#08203727',x,horizon+(h-horizon)*y,len,.3+rnd())}
+for(let i=0;i<4200;i++){let x=rnd()*w,y=rnd(),len=1+rnd()*w*.045;let bright=rnd()>.5;fill(Math.abs(x-sx)<rnd()*w*.08?(day?'#ffebb233':'#d6e5f72e'):bright?'#d1ebff13':'#08203727',x,horizon+(h-horizon)*y,len,.3+rnd())}
 for(let layer=0;layer<2;layer++){
  let color=day?['#244659','#102e42'][layer]:['#081e2e','#03131f'][layer]
  for(let x=0;x<=w;x++){
@@ -220,7 +288,7 @@ window.motion=stop=>document.documentElement.classList.toggle('paused',stop)
 
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 function setMotion(stop){
- if(stop && previous){clearSky();phase=Number(day);paintSky()}
+ if(stop && travel)settle()
  window.motion(stop)
  const label=stop?'Play motion':'Pause motion'
  $('#motion').title=label
@@ -231,39 +299,38 @@ function setMotion(stop){
 $('#motion').onclick=()=>setMotion(!document.documentElement.classList.contains('paused'))
 reduced.onchange=()=>setMotion(reduced.matches)
 setMotion(reduced.matches)
-function draw(){document.documentElement.classList.toggle('light',day);$('#theme').innerHTML=icon(day?'moon':'sun');$('#theme').setAttribute('aria-label',day?'Switch to dark theme':'Switch to light theme');landscape()}
-function clearSky(){
+function draw(){
+ document.documentElement.classList.toggle('light',day)
+ $('#theme').innerHTML=icon(day?'moon':'sun')
+ $('#theme').setAttribute('aria-label',day?'Switch to dark theme':'Switch to light theme')
+}
+function settle(){
  cancelAnimationFrame(travel)
- previous?.remove();previous=null
+ travel=0
+ phase=Number(day)
+ paintSky()
 }
 $('#theme').onclick=()=>{
- clearSky()
- const animate=!document.documentElement.classList.contains('paused')
- if(animate){
-  previous=canvas.cloneNode()
-  previous.removeAttribute('id')
-  previous.style.opacity=1
-  previous.getContext('2d').drawImage(canvas,0,0)
-  canvas.after(previous)
- }
+ if(!travel)departingSun=day
  day=!day
- const start=phase,target=Number(day)
- if(!animate)phase=target
  draw()
- if(!animate)return
- const began=performance.now(),duration=Math.max(1,3000*Math.abs(target-start))
+ if(document.documentElement.classList.contains('paused'))return settle()
+ // Reverse from the current pose on interrupted taps, with no layer replacement.
+ const start=phase,target=Number(day)
+ cancelAnimationFrame(travel)
+ const began=performance.now(),duration=Math.max(1,4800*Math.abs(target-start))
  function tick(now){
   const progress=clamp((now-began)/duration)
+  if(progress===1)return settle()
   phase=start+(target-start)*progress
   paintSky()
-  previous.style.opacity=1-ease(progress)
-  if(progress<1)travel=requestAnimationFrame(tick)
-  else clearSky()
+  travel=requestAnimationFrame(tick)
  }
  travel=requestAnimationFrame(tick)
 }
-let frame;window.onresize=()=>{clearSky();phase=Number(day);cancelAnimationFrame(frame);frame=requestAnimationFrame(landscape)}
+let frame;window.onresize=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(landscape)}
 draw()
+landscape()
 $('.actions').hidden=false
 </script>
 </body></html>
