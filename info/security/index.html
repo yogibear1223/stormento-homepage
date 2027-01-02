@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Security &amp; responsible disclosure · Stormento</title><link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../site.css"></head><body class="security">
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="word" href="../../index.html"><img alt="" src="../logo.svg">Stormento</a>
+<a class="all" href="../legal/index.html">All pages</a>
+<button hidden aria-label="Light theme" aria-pressed="false"></button></header>
+<script>
+const toggle=document.querySelector('header button');
+function setLight(light){
+ document.documentElement.classList.toggle('light',light);
+ toggle.setAttribute('aria-pressed',String(light));
+ toggle.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+(light?'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')+'</svg>';
+}
+let light=false;
+try{light=localStorage.infoLight==='true'}catch{}
+setLight(light);toggle.hidden=false;
+toggle.onclick=()=>{setLight(!document.documentElement.classList.contains('light'));try{localStorage.infoLight=toggle.getAttribute('aria-pressed')}catch{}};
+</script>
+    <div class="layout"><nav class="side" aria-label="Information"><a href="../legal/index.html">Legal &amp; information</a>
+<h2>Policies</h2><a href="../privacy/index.html">Privacy policy</a>
+<a href="../terms/index.html">Terms of use</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../beta-terms/index.html">Beta participation agreement</a>
+<a href="../ai-policy/index.html">How we use AI</a>
+<h2>Help & data</h2><a href="../support/index.html">Contact &amp; support</a>
+<a href="../sources/index.html">Data sources &amp; attribution</a>
+<a href="../licenses/index.html">Software licenses</a>
+<a href="../accessibility/index.html">Accessibility statement</a>
+<a aria-current="page" href="../security/index.html">Security &amp; responsible disclosure</a>
+<a href="../status/index.html">Service status</a>
+<h2>Stormento</h2><a href="../about/index.html">About Stormento</a>
+<a href="../brand/index.html">Brand &amp; media resources</a>
+<a href="../updates/index.html">Release notes</a>
+</nav>
+    <main id="content" tabindex="-1">
+    <h1>Security &amp; responsible disclosure</h1>
+<p>We take the security of Stormento and the privacy of our users seriously.</p>
+<h2 id="report-security">Report a security concern</h2>
+<p>If you suspect a security vulnerability or notice that private information is visible to someone who should not see it, please email us privately at <a href="mailto:security@stormento.com">security@stormento.com</a>. You don’t need a Stormento account to report a concern.</p>
+<p>Leave out passwords, access codes, private locations and personal records. The studio owner investigates reports in the same inbox used for support and privacy requests. See <a href="../privacy/index.html#hosting-support">Hosting and support</a> for details.</p>
+<p><a class="report-email" href="mailto:security@stormento.com?subject=Stormento%20security%20concern&amp;body=What%20did%20you%20observe%3F%0D%0A%0D%0AWhich%20page%20or%20feature%20was%20involved%3F%0D%0A%0D%0AWhen%20did%20it%20occur%3F%20%28Approximate%20date%2C%20time%20and%20time%20zone%29%0D%0A%0D%0AWhy%20is%20this%20concerning%3F%0D%0A%0D%0AAdditional%20information%2C%20if%20applicable.%0D%0A" aria-describedby="security-help">Report a security concern</a></p>
+<p id="security-help">Opens an email draft with the subject “Stormento security concern” and five optional prompts. You can edit or delete any prompt before sending. Nothing is sent automatically.</p>
+<p>This reporting channel does not grant permission to conduct security testing against Stormento or its service providers.</p>
+<p>For everyday account or sign-in problems, contact <a href="../support/index.html">general support</a>.</p>
+<h2 id="what-to-include">What to include in your report</h2>
+<p>In your own words, tell us what you noticed, which page or feature was involved and why it concerns you. If you remember, include the approximate date, time and time zone.</p>
+<p>You don’t need technical expertise. A simple description is enough. You don’t need to investigate further or try to make it happen again.</p>
+<p>Use the page name instead of a private link. Leave out passwords, verification codes, session details such as cookies, exact locations and anyone else’s personal information.</p>
+<p>Screenshots are optional. Remove sensitive details first. If you’re unsure what to hide, send just the description.</p>
+<h2 id="keep-others-safe">Keep others safe</h2>
+<p>If you encounter information that belongs to someone else, stop immediately. Do not access it further, copy it, download it or share it.</p>
+<p>Do not modify or delete data, interfere with the availability of Stormento or conduct automated security scans.</p>
+<p>Please report your concern privately using the contact information above. A general description is sufficient.</p>
+<p>This policy does not authorize security testing against Stormento, its infrastructure or third-party service providers.</p>
+<h2 id="after-reporting">After reporting</h2>
+<p>We appreciate your help in keeping Stormento secure. We aim to acknowledge legitimate security reports within five business days.</p>
+<p>We review reported concerns based on their severity and potential impact. We may contact you for additional information or clarification.</p>
+<p>Please allow us reasonable time to investigate and address the concern before publicly sharing technical details.</p>
+<p>We cannot guarantee a specific resolution, response time or disclosure of investigation details.</p>
+<p>Stormento does not currently operate a bug bounty program. Submitting a report does not create an entitlement to compensation or rewards.</p>
+
+    <a class="back" href="../legal/index.html">← All pages</a>
+    </main></div><footer class="credits"><nav aria-label="Policies"><a href="../privacy/index.html">Privacy</a>
+<a href="../terms/index.html">Terms</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../legal/index.html">All pages</a>
+</nav><div class="creditLines">© 2026 Indigo Sun Studios LLC. All rights reserved.<br>Developed by Yogesh Patel</div></footer></body></html>

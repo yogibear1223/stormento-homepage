@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Accessibility statement · Stormento</title><link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../site.css"></head><body class="accessibility">
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="word" href="../../index.html"><img alt="" src="../logo.svg">Stormento</a>
+<a class="all" href="../legal/index.html">All pages</a>
+<button hidden aria-label="Light theme" aria-pressed="false"></button></header>
+<script>
+const toggle=document.querySelector('header button');
+function setLight(light){
+ document.documentElement.classList.toggle('light',light);
+ toggle.setAttribute('aria-pressed',String(light));
+ toggle.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+(light?'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')+'</svg>';
+}
+let light=false;
+try{light=localStorage.infoLight==='true'}catch{}
+setLight(light);toggle.hidden=false;
+toggle.onclick=()=>{setLight(!document.documentElement.classList.contains('light'));try{localStorage.infoLight=toggle.getAttribute('aria-pressed')}catch{}};
+</script>
+    <div class="layout"><nav class="side" aria-label="Information"><a href="../legal/index.html">Legal &amp; information</a>
+<h2>Policies</h2><a href="../privacy/index.html">Privacy policy</a>
+<a href="../terms/index.html">Terms of use</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../beta-terms/index.html">Beta participation agreement</a>
+<a href="../ai-policy/index.html">How we use AI</a>
+<h2>Help & data</h2><a href="../support/index.html">Contact &amp; support</a>
+<a href="../sources/index.html">Data sources &amp; attribution</a>
+<a href="../licenses/index.html">Software licenses</a>
+<a aria-current="page" href="../accessibility/index.html">Accessibility statement</a>
+<a href="../security/index.html">Security &amp; responsible disclosure</a>
+<a href="../status/index.html">Service status</a>
+<h2>Stormento</h2><a href="../about/index.html">About Stormento</a>
+<a href="../brand/index.html">Brand &amp; media resources</a>
+<a href="../updates/index.html">Release notes</a>
+</nav>
+    <main id="content" tabindex="-1">
+    <h1>Accessibility statement</h1>
+<p>We believe everyone should be able to understand weather information and make informed decisions, regardless of their abilities or the technology they use.</p>
+<h2 id="commitment">Our commitment to accessibility</h2>
+<p>We design Stormento for people who use larger text, browser zoom, keyboards and screen readers. We aim for readable contrast in both light and dark themes. We use text and symbols alongside color to help explain important information, including weather alerts.</p>
+<p>We design animations to respect reduced-motion preferences and provide controls to pause motion and radar playback.</p>
+<p>Our website accessibility target is <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2 Level AA</a>. See our <a href="#known-limits">known accessibility limitations</a>.</p>
+<p>We regularly test Stormento as it changes. If something makes it hard to use, please <a href="#request-help">tell us about the barrier</a> so we can investigate and improve it.</p>
+<h2 id="reading-motion">Reading and motion preferences</h2>
+<p>Use your browser’s zoom controls to enlarge the page. On iPhone, the Larger Text setting (Dynamic Type) can also enlarge text in the Radar guide and on account screens.</p>
+<p>Choose a light or dark theme for comfortable reading. If your browser allows local storage, it can remember the theme for these pages and your map appearance separately.</p>
+<p>With reduced motion enabled on your device, the illustrated backgrounds on the home, sign-in and account pages start paused. You can pause or resume them at any time.</p>
+<h3>Control reference</h3>
+<dl class="control-key">
+<div><dt><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></span>Appearance</dt><dd>Choose the sun for the light theme or the moon for the dark theme.</dd></div>
+<div><dt><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z"/></svg></span>Background motion</dt><dd>Use Pause motion or Play motion near the top of the illustrated pages.</dd></div>
+<div><dt><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5L19 12L7 19Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5H10V19H7ZM14 5H17V19H14Z"/></svg></span>Radar history</dt><dd>When radar is available, play or pause the sequence. Move the timeline slider to stop playback and inspect one observation.</dd></div>
+<div><dt><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5L15 12L5 19ZM19 5V19"/></svg></span>Latest radar frame</dt><dd>Use the triangle with a vertical bar to stop playback and return to the newest available observation. Check its time and age.</dd></div>
+</dl>
+<h2 id="known-limits">Known accessibility limitations</h2>
+<p>Interactive maps and animated radar rely heavily on visual information. It can be difficult to distinguish shades on the radar intensity scale, follow storm movement or tell how close a storm is to a selected location.</p>
+<p>For written information about hazards and affected areas, read the <a href="https://www.weather.gov/">official alerts from the National Weather Service</a>.</p>
+<p>Your experience may vary with your device, browser and assistive technology. We continue to test larger text, keyboard navigation and screen readers. We have not yet completed a comprehensive accessibility conformance assessment.</p>
+<p>If you encounter a barrier, please <a href="#request-help">tell us what made the task difficult</a> so we can investigate.</p>
+<h2 id="request-help">Request accessibility assistance</h2>
+<p>If you have difficulty accessing or using Stormento, please contact us. You don’t need an account or a technical background to request help.</p>
+<p>Tell us what you were trying to do, what made it difficult and how we might help. Details about your device, browser or assistive technology are optional.</p>
+<p><strong>You never have to disclose a disability or medical condition.</strong></p>
+<p>You can request information in another format. We’ll make reasonable efforts to help. We review reports of accessibility barriers and use them to decide which improvements to prioritize.</p>
+<p><a class="report-email" href="mailto:support@stormento.com?subject=Stormento%20accessibility%20request" aria-describedby="assistance-help">Request accessibility assistance</a></p>
+<p id="assistance-help">Opens an email draft with the subject “Stormento accessibility request.” Nothing is sent automatically. You can also email <a href="mailto:support@stormento.com">support@stormento.com</a> directly.</p>
+
+    <a class="back" href="../legal/index.html">← All pages</a>
+    </main></div><footer class="credits"><nav aria-label="Policies"><a href="../privacy/index.html">Privacy</a>
+<a href="../terms/index.html">Terms</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../legal/index.html">All pages</a>
+</nav><div class="creditLines">© 2026 Indigo Sun Studios LLC. All rights reserved.<br>Developed by Yogesh Patel</div></footer></body></html>

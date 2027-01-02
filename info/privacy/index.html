@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Privacy policy · Stormento</title><link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../site.css"></head><body class="privacy">
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="word" href="../../index.html"><img alt="" src="../logo.svg">Stormento</a>
+<a class="all" href="../legal/index.html">All pages</a>
+<button hidden aria-label="Light theme" aria-pressed="false"></button></header>
+<script>
+const toggle=document.querySelector('header button');
+function setLight(light){
+ document.documentElement.classList.toggle('light',light);
+ toggle.setAttribute('aria-pressed',String(light));
+ toggle.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+(light?'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')+'</svg>';
+}
+let light=false;
+try{light=localStorage.infoLight==='true'}catch{}
+setLight(light);toggle.hidden=false;
+toggle.onclick=()=>{setLight(!document.documentElement.classList.contains('light'));try{localStorage.infoLight=toggle.getAttribute('aria-pressed')}catch{}};
+</script>
+    <div class="layout"><nav class="side" aria-label="Information"><a href="../legal/index.html">Legal &amp; information</a>
+<h2>Policies</h2><a aria-current="page" href="../privacy/index.html">Privacy policy</a>
+<a href="../terms/index.html">Terms of use</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../beta-terms/index.html">Beta participation agreement</a>
+<a href="../ai-policy/index.html">How we use AI</a>
+<h2>Help & data</h2><a href="../support/index.html">Contact &amp; support</a>
+<a href="../sources/index.html">Data sources &amp; attribution</a>
+<a href="../licenses/index.html">Software licenses</a>
+<a href="../accessibility/index.html">Accessibility statement</a>
+<a href="../security/index.html">Security &amp; responsible disclosure</a>
+<a href="../status/index.html">Service status</a>
+<h2>Stormento</h2><a href="../about/index.html">About Stormento</a>
+<a href="../brand/index.html">Brand &amp; media resources</a>
+<a href="../updates/index.html">Release notes</a>
+</nav>
+    <main id="content" tabindex="-1">
+    <h1>Privacy policy</h1><aside class="beta-availability"><strong>Before the private beta</strong><p>The website and email practices described here apply now. The map is private. The beta rules will take effect when testing opens to invited friends and family.</p></aside>
+<p>This notice explains how Indigo Sun Studios LLC (“we”) handles information when you use the Stormento website and private beta. For questions or requests, email <a href="mailto:privacy@stormento.com">privacy@stormento.com</a>.</p>
+<h2>Location and search</h2>
+<p>These commitments apply whether you use Stormento for free or pay for a subscription in the future.</p>
+<ul>
+<li>We will never sell your personal information.</li>
+<li>We will never sell your location data.</li>
+<li>We will never track your location for advertising.</li>
+<li>We will collect only the personal information we need to provide, support and secure Stormento.</li>
+<li>GPS will always be optional.</li>
+<li>We will never track your location in the background without your explicit permission.</li>
+</ul>
+<p>You can search for a community, enter coordinates or tap the map. Your browser downloads a shared directory and looks up places on your device. Stormento does not keep a server-side history of your searches or GPS locations.</p>
+<p>If you choose GPS, your browser asks for permission if needed. Stormento uses your location to center the map and check available weather information for that spot. The current beta does not track your location in the background.</p>
+<p>Use the location control to stop tracking. You can also revoke permission in your browser or device settings. Reloading clears the temporary pin and GPS fix.</p>
+<p>Opening, moving or zooming the map requests images for the area in view. OpenFreeMap, OpenStreetMap and, during live tests, NOAA and Iowa State can receive your IP address and infer the area from those requests. This applies even with GPS off. See <a href="../sources/index.html">Data sources</a>.</p>
+<h2>Saved pins and settings</h2>
+<p>Choose “Save pin on this device” to keep up to 12 manual pins in this browser profile. Browser settings or private browsing may prevent storage. If you see “Save this pin in this tab,” the pin lasts only for the current page. Signing out leaves your pins on the device. Anyone with access to the same browser profile may be able to see them. Avoid saving sensitive locations on shared devices.</p>
+<p>Stormento currently stores saved pins only in your browser. If we offer cloud sync in the future, it will be optional and off by default. Stormento would sync your saved pins across devices only if you choose to turn it on.</p>
+<p>To remove your list, open Saved pins and choose “Clear saved pins” in each browser profile where you saved locations. Reload the map to clear the active selection.</p>
+<p>Your browser may also store theme and gesture preferences and a shared county boundary file. The file contains no personal locations. Clearing Stormento’s site data removes saved pins, preferences and cached county data from that profile. Your device or browser backups may retain copies.</p>
+<h2>Accounts and cookies</h2>
+<p>We use your invitation email address and account identifier to manage access and protect your account. Amazon Web Services hosts the private beta. Amazon Cognito handles sign-in and any passkey you register.</p>
+<p>Before your first map visit, you accept the Terms of Use and Beta Participation Agreement and separately acknowledge the weather limitations. We record a coded account identifier, the document version, both choices and the time in UTC. This lets us recognize your choices on another device. If the documents change, we’ll ask again. Staying signed in is optional.</p>
+<p>We keep these records for the life of your beta account. Only the sign-in service and authorized account administrators may use them to verify access or handle account requests. Our account deletion process covers these records, subject to the exceptions described under <a href="#retention">Retention and deletion</a>. Signing out does not erase your confirmations.</p>
+<p>Stormento uses essential cookies to complete sign-in and keep your session open. Blocking these cookies may prevent you from signing in.</p>
+<p>A standard beta session lasts up to 15 minutes. On a personal device, you can select “Stay signed in for up to 30 days.” That limit starts when you sign in. Using the map does not extend it. Sessions may end sooner for security or operational reasons.</p>
+<p>Signing out ends your current browser session. Closing a tab alone may leave you signed in. Sign out separately on other devices.</p>
+<h3 class="topic">Advertising and tracking</h3>
+<p>We will not use advertising cookies or allow third parties to track your behavior through Stormento.</p>
+<h3 class="topic">Future analytics</h3>
+<p>We may use anonymous or aggregated usage data to understand which features people use, investigate crashes and improve speed and reliability. We will not use this information to build advertising profiles.</p>
+<h2 id="hosting-support">Hosting and support</h2>
+<p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> logs IP addresses for security on the public website. Hosting services receive connection details such as your IP address and request time to deliver pages and protect access. The map server uses a coded member identifier to limit traffic.</p>
+<p>Support requests, privacy questions and security reports go to the same studio inbox. Only the studio owner is authorized to read and respond to these messages, including synced copies. Google processes your email address, message and attachments through Gmail in Google Workspace. Older messages may remain in our previous mail system.</p>
+<p>We do not submit original messages, reports or attachments to AI tools for analysis or training.</p>
+<p>We will never share support messages or attachments for advertising. We will send marketing emails only if you opt in. Asking for help does not sign you up for marketing.</p>
+<p>We will never ask for passwords or verification codes by email. Describe the problem in words if you can. If you send a screenshot, remove personal details and locations first. See <a href="../ai-policy/index.html#your-information">Your information and AI</a>.</p>
+<h2 id="retention">Retention and deletion</h2>
+<p>We keep personal information only as long as reasonably necessary to provide Stormento, protect the service, resolve support requests and meet legal obligations.</p>
+<h3 class="topic">Your choices</h3>
+<p>Email <a href="mailto:privacy@stormento.com">privacy@stormento.com</a> to request a copy of your personal information, correct it or ask us to delete it. You can request account deletion at any time, free of charge, without giving a reason.</p>
+<p>Use your invitation address if possible. If you no longer have access to it, tell us in your message. We’ll verify your identity before releasing information or deleting your account. Never send a password or verification code.</p>
+<h3 class="topic">Signing out or leaving the beta</h3>
+<p>Signing out ends your current session. If you ask us to close your beta access, you won’t be able to use the map, but your account records will remain. To remove them, ask us to delete your account.</p>
+<h3 class="topic">Deleting your account</h3>
+<p>Once we verify your request, we’ll close your access and remove your account details, beta agreement confirmations and other associated personal information from our active systems. We may keep specific records we need to meet legal obligations or address security issues.</p>
+<h3 class="topic">Backups</h3>
+<p>Older backups may still contain your information until those copies expire. If we restore a backup, we’ll check for deletions before reopening access. We may keep a limited coded record of your deletion only to prevent deleted information from returning or access from being restored. We’ll keep that record only as long as needed for this purpose. Independent providers follow their own retention policies.</p>
+<h3 class="topic">On your device</h3>
+<p>We cannot clear your browser remotely. Before requesting deletion, use “Clear saved pins” in each browser where you saved locations. If you’ve lost access, clearing Stormento’s site data also removes preferences and may erase other users’ saved pins in that browser profile.</p>
+<h2>Age requirements</h2>
+<p>The private beta is open only to invited U.S. residents age 18 or older. We will review age eligibility before public release.</p>
+<p>We do not knowingly collect personal information from children. If you believe a child has shared personal information with Stormento, email <a href="mailto:privacy@stormento.com">privacy@stormento.com</a> so we can investigate and take appropriate action. Please leave out the child’s location and other sensitive details.</p>
+<h2>Changes to this privacy policy</h2>
+<p>We will maintain a public <a href="../legal/index.html#revision-history">revision history</a> with the effective date of each published version and a summary of significant changes.</p>
+<p>We’ll email registered testers before a material change to this policy takes effect. If an urgent legal or security issue requires earlier action, we’ll email you as soon as possible.</p>
+<p>Before using personal information we already hold for a purpose beyond what we originally disclosed, we will ask for your explicit consent. We will only proceed with that new use if you agree. We still need your consent if we make an urgent change.</p>
+
+    <a class="back" href="../legal/index.html">← All pages</a>
+    </main></div><footer class="credits"><nav aria-label="Policies"><a href="../privacy/index.html">Privacy</a>
+<a href="../terms/index.html">Terms</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../legal/index.html">All pages</a>
+</nav><div class="creditLines">© 2026 Indigo Sun Studios LLC. All rights reserved.<br>Developed by Yogesh Patel</div></footer></body></html>

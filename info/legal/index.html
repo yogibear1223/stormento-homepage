@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Legal &amp; information · Stormento</title><link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../site.css"></head><body class="legal">
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="word" href="../../index.html"><img alt="" src="../logo.svg">Stormento</a>
+
+<button hidden aria-label="Light theme" aria-pressed="false"></button></header>
+<script>
+const toggle=document.querySelector('header button');
+function setLight(light){
+ document.documentElement.classList.toggle('light',light);
+ toggle.setAttribute('aria-pressed',String(light));
+ toggle.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+(light?'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')+'</svg>';
+}
+let light=false;
+try{light=localStorage.infoLight==='true'}catch{}
+setLight(light);toggle.hidden=false;
+toggle.onclick=()=>{setLight(!document.documentElement.classList.contains('light'));try{localStorage.infoLight=toggle.getAttribute('aria-pressed')}catch{}};
+</script>
+    <div class="layout">
+    <main id="content" tabindex="-1">
+    <h1>Legal &amp; information</h1><aside class="beta-availability"><strong>Before the private beta</strong><p>The website is open to everyone. The map is private. The beta rules will take effect when testing opens to invited friends and family.</p></aside>
+<p>Indigo Sun Studios LLC publishes and operates Stormento. Find out how Stormento uses your location, where the map data comes from and what to expect from the private beta.</p>
+<nav aria-label="All pages"><h2>Policies</h2><a href="../privacy/index.html">Privacy policy</a>
+<a href="../terms/index.html">Terms of use</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../beta-terms/index.html">Beta participation agreement</a>
+<a href="../ai-policy/index.html">How we use AI</a>
+<h2>Help & data</h2><a href="../support/index.html">Contact &amp; support</a>
+<a href="../sources/index.html">Data sources &amp; attribution</a>
+<a href="../licenses/index.html">Software licenses</a>
+<a href="../accessibility/index.html">Accessibility statement</a>
+<a href="../security/index.html">Security &amp; responsible disclosure</a>
+<a href="../status/index.html">Service status</a>
+<h2>Stormento</h2><a href="../about/index.html">About Stormento</a>
+<a href="../brand/index.html">Brand &amp; media resources</a>
+<a href="../updates/index.html">Release notes</a>
+</nav>
+<h2>Before you join</h2>
+<p>The first beta is free for invited U.S. residents age 18 or older. Start with the <a href="../beta-terms/index.html">beta agreement</a>. Review the <a href="../privacy/index.html">Privacy policy</a> before choosing a location. You can leave GPS off.</p>
+<h2 id="revision-history">Policy revision history</h2>
+<p>The first beta entry will list the start date and build shared with testers. Later entries will show when policy changes take effect and what changed.</p>
+
+    
+    </main></div><footer class="credits"><nav aria-label="Policies"><a href="../privacy/index.html">Privacy</a>
+<a href="../terms/index.html">Terms</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+</nav><div class="creditLines">© 2026 Indigo Sun Studios LLC. All rights reserved.<br>Developed by Yogesh Patel</div></footer></body></html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Contact &amp; support · Stormento</title><link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../site.css"></head><body class="support">
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="word" href="../../index.html"><img alt="" src="../logo.svg">Stormento</a>
+<a class="all" href="../legal/index.html">All pages</a>
+<button hidden aria-label="Light theme" aria-pressed="false"></button></header>
+<script>
+const toggle=document.querySelector('header button');
+function setLight(light){
+ document.documentElement.classList.toggle('light',light);
+ toggle.setAttribute('aria-pressed',String(light));
+ toggle.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+(light?'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')+'</svg>';
+}
+let light=false;
+try{light=localStorage.infoLight==='true'}catch{}
+setLight(light);toggle.hidden=false;
+toggle.onclick=()=>{setLight(!document.documentElement.classList.contains('light'));try{localStorage.infoLight=toggle.getAttribute('aria-pressed')}catch{}};
+</script>
+    <div class="layout"><nav class="side" aria-label="Information"><a href="../legal/index.html">Legal &amp; information</a>
+<h2>Policies</h2><a href="../privacy/index.html">Privacy policy</a>
+<a href="../terms/index.html">Terms of use</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../beta-terms/index.html">Beta participation agreement</a>
+<a href="../ai-policy/index.html">How we use AI</a>
+<h2>Help & data</h2><a aria-current="page" href="../support/index.html">Contact &amp; support</a>
+<a href="../sources/index.html">Data sources &amp; attribution</a>
+<a href="../licenses/index.html">Software licenses</a>
+<a href="../accessibility/index.html">Accessibility statement</a>
+<a href="../security/index.html">Security &amp; responsible disclosure</a>
+<a href="../status/index.html">Service status</a>
+<h2>Stormento</h2><a href="../about/index.html">About Stormento</a>
+<a href="../brand/index.html">Brand &amp; media resources</a>
+<a href="../updates/index.html">Release notes</a>
+</nav>
+    <main id="content" tabindex="-1">
+    <h1>Contact &amp; support</h1>
+<p>Have a question, a problem or an idea for Stormento? You can email us without signing in. No technical knowledge is required.</p>
+<p class="support-notice"><strong>Support is not an emergency service.</strong> Do not rely on email for urgent weather or safety assistance. Follow <a href="https://www.weather.gov/">official warnings</a> and local emergency instructions.</p>
+<h2 id="contacts">Choose the right contact</h2>
+<dl class="contact-directory">
+<div><dt>General support and feedback</dt><dd><a href="mailto:support@stormento.com">support@stormento.com</a></dd></div>
+<div><dt>Privacy and account deletion</dt><dd><a href="mailto:privacy@stormento.com">privacy@stormento.com</a></dd></div>
+<div><dt>Security vulnerabilities</dt><dd><a href="mailto:security@stormento.com">security@stormento.com</a></dd></div>
+</dl>
+<p>We make reasonable efforts to respond to support requests. Response times may vary, especially during beta testing.</p>
+<p><strong>Never send passwords, verification codes or sensitive account information.</strong> We will never ask for passwords or verification codes by email. The studio owner handles support, privacy and security requests in one inbox. See the <a href="../privacy/index.html#hosting-support">Privacy policy</a> for how we handle email.</p>
+<p>For details about your records and saved pins, see <a href="../privacy/index.html#retention">Retention and deletion</a>. To report a suspected vulnerability, follow our <a href="../security/index.html">private reporting instructions</a>.</p>
+<h2 id="report-problem">Report a problem</h2>
+<p>Tell us what you were doing, what happened and what you expected. A simple description is enough.</p>
+<p>If available, include your device, browser, Stormento version and the approximate date, time and time zone. You can find the version and build number at the bottom of the Radar guide.</p>
+<p>For weather issues, include the radar observation time and any messages on the screen, if available.</p>
+<p>Screenshots are optional. Remove personal details, saved locations and account information before sharing. Leave out sign-in links and exact GPS coordinates. See <a href="../ai-policy/index.html#your-information">how we protect your information when using AI</a>.</p>
+<p><a class="report-email" href="mailto:support@stormento.com?subject=Stormento%20support%20request&amp;body=What%20happened%3F%0D%0A%0D%0AWhat%20did%20you%20expect%3F%0D%0A%0D%0ADevice%20and%20browser%0D%0A%0D%0AStormento%20version%20and%20build%0D%0A%0D%0ADate%2C%20time%20and%20time%20zone%0D%0A%0D%0AAdditional%20information%0D%0A" aria-describedby="email-help">Report a problem</a></p>
+<p id="email-help">Opens an editable draft in your email app. Nothing is sent automatically. If the draft doesn’t open, email <a href="mailto:support@stormento.com">support@stormento.com</a> directly.</p>
+<h2 id="faq">Frequently asked questions</h2>
+<details class="support-faq" id="session-expired">
+<summary>Why was I signed out?</summary>
+<p>Stormento uses time-limited sessions to help protect your account. Standard beta sessions last up to 15 minutes. On a trusted personal device, you can select “Stay signed in for up to 30 days.”</p>
+<p>The time limit starts when you sign in. Using the map does not extend it. Sessions may end sooner for security or operational reasons.</p>
+<p><strong>When your session expires, weather updates stop.</strong> Select “Sign in again” on the “Session expired” screen to return to the map and refresh available weather information.</p>
+<p>Your saved pins remain on your device in the same browser profile. If the message keeps appearing after you sign in, email <a href="mailto:support@stormento.com">support@stormento.com</a>.</p>
+</details>
+<details class="support-faq" id="radar-unavailable">
+<summary>Why does the map say “Radar unavailable”?</summary>
+<p>During the private beta, live radar is off outside scheduled tests. The base map can still load. Seeing “Radar unavailable” alone does not mean you’ve been signed out.</p>
+</details>
+<details class="support-faq" id="account-appeal">
+<summary>How can I appeal an account restriction?</summary>
+<p>If your account was suspended or closed, you can request a review without signing in. Include the email address associated with your account and a brief explanation of your concern. Never send passwords or verification codes.</p>
+<p><a class="report-email" href="mailto:support@stormento.com?subject=Stormento%20account%20review%20request" aria-describedby="appeal-help">Request account review</a></p>
+<p id="appeal-help">Opens an email draft with the subject “Stormento account review request.” Nothing is sent automatically. You can also email <a href="mailto:support@stormento.com">support@stormento.com</a> directly.</p>
+<p>We restrict access only when reasonably necessary to protect users, keep Stormento secure or enforce our terms. We never restrict an account solely because of criticism or negative feedback.</p>
+<p>An authorized person will review your appeal. We’ll explain the restriction and our decision whenever reasonably possible. Response times vary, and an appeal does not guarantee reinstatement. See <a href="../terms/index.html#access">Access and service changes</a>.</p>
+</details>
+
+    <a class="back" href="../legal/index.html">← All pages</a>
+    </main></div><footer class="credits"><nav aria-label="Policies"><a href="../privacy/index.html">Privacy</a>
+<a href="../terms/index.html">Terms</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../legal/index.html">All pages</a>
+</nav><div class="creditLines">© 2026 Indigo Sun Studios LLC. All rights reserved.<br>Developed by Yogesh Patel</div></footer></body></html>

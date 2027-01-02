@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Service status · Stormento</title><link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../site.css"></head><body class="status">
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="word" href="../../index.html"><img alt="" src="../logo.svg">Stormento</a>
+<a class="all" href="../legal/index.html">All pages</a>
+<button hidden aria-label="Light theme" aria-pressed="false"></button></header>
+<script>
+const toggle=document.querySelector('header button');
+function setLight(light){
+ document.documentElement.classList.toggle('light',light);
+ toggle.setAttribute('aria-pressed',String(light));
+ toggle.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+(light?'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')+'</svg>';
+}
+let light=false;
+try{light=localStorage.infoLight==='true'}catch{}
+setLight(light);toggle.hidden=false;
+toggle.onclick=()=>{setLight(!document.documentElement.classList.contains('light'));try{localStorage.infoLight=toggle.getAttribute('aria-pressed')}catch{}};
+</script>
+    <div class="layout"><nav class="side" aria-label="Information"><a href="../legal/index.html">Legal &amp; information</a>
+<h2>Policies</h2><a href="../privacy/index.html">Privacy policy</a>
+<a href="../terms/index.html">Terms of use</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../beta-terms/index.html">Beta participation agreement</a>
+<a href="../ai-policy/index.html">How we use AI</a>
+<h2>Help & data</h2><a href="../support/index.html">Contact &amp; support</a>
+<a href="../sources/index.html">Data sources &amp; attribution</a>
+<a href="../licenses/index.html">Software licenses</a>
+<a href="../accessibility/index.html">Accessibility statement</a>
+<a href="../security/index.html">Security &amp; responsible disclosure</a>
+<a aria-current="page" href="../status/index.html">Service status</a>
+<h2>Stormento</h2><a href="../about/index.html">About Stormento</a>
+<a href="../brand/index.html">Brand &amp; media resources</a>
+<a href="../updates/index.html">Release notes</a>
+</nav>
+    <main id="content" tabindex="-1">
+    <h1>Service status</h1>
+<aside class="beta-availability" aria-labelledby="monitoring-notice">
+<strong id="monitoring-notice">Live status is unavailable here</strong>
+<p>We run private checks on parts of Stormento. This page does not show their results or a public incident history.</p>
+</aside>
+<p>Maps, radar and warnings use different services. The map may still load when radar or warnings are out of date. Live radar and alerts are off outside scheduled private tests.</p>
+<p>For current warnings, check the <a href="https://www.weather.gov/">National Weather Service</a>. If something in Stormento isn’t working, <a href="../support/index.html">contact support</a>.</p>
+<h2 id="service-availability">Service availability</h2>
+<p>Expand a service to see what it covers. “No public status” tells you only that results aren’t published here.</p>
+<div class="service-list"><details><summary><span>Website</span><span class="service-state">No public status</span></summary><p>Opening Stormento and loading its pages. The website can load even if a map or weather provider is unavailable.</p><p class="last-check">Last successful check: None recorded</p></details><details><summary><span>Account and sign-in</span><span class="service-state">No public status</span></summary><p>Signing in, opening Account and returning to the map. An expired session may ask you to sign in again.</p><p class="last-check">Last successful check: None recorded</p></details><details><summary><span>Base map</span><span class="service-state">No public status</span></summary><p>Roads, boundaries and place names come from external map providers. If the background is blank, the map may be incomplete even if you can move a pin.</p><p class="last-check">Last successful check: None recorded</p></details><details><summary><span>Location search</span><span class="service-state">No public status</span></summary><p>Finding a community by name and county. If a place is missing from the results, you can also drop a pin on the map.</p><p class="last-check">Last successful check: None recorded</p></details><details><summary><span>Radar imagery</span><span class="service-state">No public status</span></summary><p>Loading radar frames from weather providers. During a test, check the frame time. Playback can continue with older images.</p><p class="last-check">Last successful check: None recorded</p></details><details><summary><span>Official weather alerts</span><span class="service-state">No public status</span></summary><p>Receiving and displaying official warnings from the National Weather Service. Missing alerts on the map do not mean there are no warnings.</p><p class="last-check">Last successful check: None recorded</p></details></div>
+<h2 id="incident-history">Incident history</h2>
+<p>We don’t publish a list of past interruptions here. A missing report doesn’t mean a service was working.</p>
+
+    <a class="back" href="../legal/index.html">← All pages</a>
+    </main></div><footer class="credits"><nav aria-label="Policies"><a href="../privacy/index.html">Privacy</a>
+<a href="../terms/index.html">Terms</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../legal/index.html">All pages</a>
+</nav><div class="creditLines">© 2026 Indigo Sun Studios LLC. All rights reserved.<br>Developed by Yogesh Patel</div></footer></body></html>

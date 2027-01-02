@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Weather disclaimer · Stormento</title><link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../site.css"></head><body class="disclaimer">
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="word" href="../../index.html"><img alt="" src="../logo.svg">Stormento</a>
+<a class="all" href="../legal/index.html">All pages</a>
+<button hidden aria-label="Light theme" aria-pressed="false"></button></header>
+<script>
+const toggle=document.querySelector('header button');
+function setLight(light){
+ document.documentElement.classList.toggle('light',light);
+ toggle.setAttribute('aria-pressed',String(light));
+ toggle.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+(light?'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')+'</svg>';
+}
+let light=false;
+try{light=localStorage.infoLight==='true'}catch{}
+setLight(light);toggle.hidden=false;
+toggle.onclick=()=>{setLight(!document.documentElement.classList.contains('light'));try{localStorage.infoLight=toggle.getAttribute('aria-pressed')}catch{}};
+</script>
+    <div class="layout"><nav class="side" aria-label="Information"><a href="../legal/index.html">Legal &amp; information</a>
+<h2>Policies</h2><a href="../privacy/index.html">Privacy policy</a>
+<a href="../terms/index.html">Terms of use</a>
+<a aria-current="page" href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../beta-terms/index.html">Beta participation agreement</a>
+<a href="../ai-policy/index.html">How we use AI</a>
+<h2>Help & data</h2><a href="../support/index.html">Contact &amp; support</a>
+<a href="../sources/index.html">Data sources &amp; attribution</a>
+<a href="../licenses/index.html">Software licenses</a>
+<a href="../accessibility/index.html">Accessibility statement</a>
+<a href="../security/index.html">Security &amp; responsible disclosure</a>
+<a href="../status/index.html">Service status</a>
+<h2>Stormento</h2><a href="../about/index.html">About Stormento</a>
+<a href="../brand/index.html">Brand &amp; media resources</a>
+<a href="../updates/index.html">Release notes</a>
+</nav>
+    <main id="content" tabindex="-1">
+    <h1>Weather disclaimer</h1><aside class="beta-availability"><strong>Before the private beta</strong><p>The website is open to everyone. The map is private. The beta rules will take effect when testing opens to invited friends and family.</p></aside>
+<p><strong>Follow official warnings immediately.</strong> Never wait for Stormento to update before taking protective action.</p>
+<p>Keep emergency alerts enabled on your phone. Follow National Weather Service (NWS) warnings and instructions from local authorities. Stormento helps you understand the weather but does not send emergency notifications.</p>
+
+<h2 id="alert-guide">Watches, warnings and emergencies</h2>
+<p>This is a reference guide. Check <a href="https://www.weather.gov/">current local NWS alerts</a> for your area.</p>
+<dl class="alert-guide" aria-labelledby="alert-guide">
+  <div>
+    <dt><span aria-hidden="true">!</span>Tornado warning</dt>
+    <dd><strong>Take shelter now.</strong> A tornado has been spotted or radar indicates one. Go to a basement, safe room or interior room on the lowest floor of a sturdy building. Stay away from windows.</dd>
+  </div>
+  <div class="emergency">
+    <dt><span aria-hidden="true">!!</span>Tornado emergency</dt>
+    <dd><strong>Take shelter immediately.</strong> A violent tornado poses a catastrophic threat. If you’re already sheltering, stay there. A warning alone is enough to act.</dd>
+  </div>
+  <div class="severe">
+    <dt><span aria-hidden="true">!</span>Severe thunderstorm warning</dt>
+    <dd><strong>Get inside a sturdy building now.</strong> Severe weather has been reported or detected by radar. Stay away from windows.</dd>
+  </div>
+  <div class="watch">
+    <dt><span aria-hidden="true"></span>Tornado watch</dt>
+    <dd><strong>Be prepared.</strong> Tornadoes are possible. Review your shelter plan and keep monitoring official alerts.</dd>
+  </div>
+  <div class="severe watch">
+    <dt><span aria-hidden="true"></span>Severe thunderstorm watch</dt>
+    <dd><strong>Be prepared.</strong> Severe storms are possible. Identify a sturdy place to shelter and keep monitoring official alerts.</dd>
+  </div>
+</dl>
+<p>On the map, dashed outlines mark watches and solid outlines mark warnings. Red identifies tornado alerts and orange identifies severe thunderstorms.</p>
+<p>Read the NWS safety guides for <a href="https://www.weather.gov/safety/tornado-ww">tornado alerts</a> and <a href="https://www.weather.gov/safety/thunderstorm-ww">severe thunderstorm alerts</a>.</p>
+<h3 class="topic">Private beta</h3>
+<p>Live weather is off outside scheduled tests. During tests, we check for tornado and severe thunderstorm watches and warnings. Other hazards may be missing. If the alert feed is unavailable, Stormento cannot tell whether a warning applies to you. Safety instructions remain free to read, without a subscription or promotional interruption.</p>
+<h2 id="on-the-road">On the road</h2>
+<p><strong>Check the weather before you leave.</strong> Keep your eyes on the road and your hands off your phone while driving. If you need an update, ask a passenger to check or wait until you are safely parked.</p>
+<p>Stormento cannot tell you whether a road, route or destination is safe. Follow road closures and instructions from local authorities. Never use the radar map to try to outrun a storm.</p>
+<p><strong>People come first.</strong> Never delay taking shelter or leave shelter to move your car out of hail or protect other property.</p>
+<p>See <a href="../terms/index.html#driving-safety">Driving safety</a> in the Terms of Use and the <a href="https://www.weather.gov/safety/tornado-during">National Weather Service’s tornado safety guidance</a>.</p>
+<section id="radarTiming" aria-labelledby="radarTimingTitle">
+<h2 id="radarTimingTitle">Radar time and status</h2>
+<p>Check the observation time and age (“min ago”) for the frame on screen. Even the newest image can be several minutes old. Collecting, processing and sending radar data takes time. A slow connection can add delays.</p>
+<p>Playback shows past observations. It does not forecast where a storm will go. Conditions can change between updates.</p>
+<dl>
+<div><dt>Latest</dt><dd>The newest observation available to Stormento.</dd></div>
+<div><dt>History</dt><dd>An earlier observation in the radar loop.</dd></div>
+<div><dt>Stale feed</dt><dd>Stormento can’t confirm that the data is current. An older image may still be visible.</dd></div>
+<div><dt>Radar image incomplete</dt><dd>Part of the image failed to load.</dd></div>
+<div><dt>Radar unavailable</dt><dd>No radar image is available to display.</dd></div>
+<div><dt>Outside radar coverage</dt><dd>This area is outside the supported radar region.</dd></div>
+</dl>
+<p><strong>A blank area can mean missing data.</strong> Missing, incomplete or outdated imagery cannot tell you that conditions are safe.</p>
+</section>
+<p>Gray pixels indicate unknown radar intensity.</p>
+<h2 id="uncertainty">Allow for uncertainty</h2>
+<p>Map boundaries and location estimates are approximate. Your actual location may differ from the position shown on the map.</p>
+<p>The private beta does not predict storm paths or arrival times. If a warning describes storm movement, check when the National Weather Service issued it. A storm can change speed, direction or intensity after that time.</p>
+<p>Radar signals cannot confirm whether hail or a tornado is occurring at your exact location.</p>
+<p><strong>A clear map is never an all-clear.</strong> Continue monitoring official warnings and follow instructions from local authorities.</p>
+
+    <a class="back" href="../legal/index.html">← All pages</a>
+    </main></div><footer class="credits"><nav aria-label="Policies"><a href="../privacy/index.html">Privacy</a>
+<a href="../terms/index.html">Terms</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../legal/index.html">All pages</a>
+</nav><div class="creditLines">© 2026 Indigo Sun Studios LLC. All rights reserved.<br>Developed by Yogesh Patel</div></footer></body></html>

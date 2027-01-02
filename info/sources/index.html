@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Data sources &amp; attribution · Stormento</title><link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../site.css"></head><body class="sources">
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="word" href="../../index.html"><img alt="" src="../logo.svg">Stormento</a>
+<a class="all" href="../legal/index.html">All pages</a>
+<button hidden aria-label="Light theme" aria-pressed="false"></button></header>
+<script>
+const toggle=document.querySelector('header button');
+function setLight(light){
+ document.documentElement.classList.toggle('light',light);
+ toggle.setAttribute('aria-pressed',String(light));
+ toggle.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+(light?'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')+'</svg>';
+}
+let light=false;
+try{light=localStorage.infoLight==='true'}catch{}
+setLight(light);toggle.hidden=false;
+toggle.onclick=()=>{setLight(!document.documentElement.classList.contains('light'));try{localStorage.infoLight=toggle.getAttribute('aria-pressed')}catch{}};
+</script>
+    <div class="layout"><nav class="side" aria-label="Information"><a href="../legal/index.html">Legal &amp; information</a>
+<h2>Policies</h2><a href="../privacy/index.html">Privacy policy</a>
+<a href="../terms/index.html">Terms of use</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../beta-terms/index.html">Beta participation agreement</a>
+<a href="../ai-policy/index.html">How we use AI</a>
+<h2>Help & data</h2><a href="../support/index.html">Contact &amp; support</a>
+<a aria-current="page" href="../sources/index.html">Data sources &amp; attribution</a>
+<a href="../licenses/index.html">Software licenses</a>
+<a href="../accessibility/index.html">Accessibility statement</a>
+<a href="../security/index.html">Security &amp; responsible disclosure</a>
+<a href="../status/index.html">Service status</a>
+<h2>Stormento</h2><a href="../about/index.html">About Stormento</a>
+<a href="../brand/index.html">Brand &amp; media resources</a>
+<a href="../updates/index.html">Release notes</a>
+</nav>
+    <main id="content" tabindex="-1">
+    <h1>Data sources &amp; attribution</h1>
+<p>The map combines several sources. A road map can still load when radar or warning data is unavailable.</p>
+<aside class="beta-availability" aria-labelledby="beta-availability-title">
+<strong id="beta-availability-title">Private beta availability</strong>
+<p>The regular beta shows the base map with live radar and weather alerts turned off. These feeds are enabled only during scheduled live tests.</p>
+</aside>
+<h2 id="warnings-and-radar">Warnings and radar</h2>
+<p>During scheduled tests, Stormento checks the <a href="https://www.weather.gov/">National Weather Service</a> for tornado and severe thunderstorm watches and warnings. Other hazards may be missing. The private beta does not predict storm paths or arrival times. Movement details in a warning come from the National Weather Service.</p>
+<p>Our primary radar imagery comes from <a href="https://radar.weather.gov/">NOAA</a>. When that imagery is unavailable, Stormento may automatically switch to the <a href="https://mesonet.agron.iastate.edu/disclaimer.php">Iowa Environmental Mesonet at Iowa State University</a>, provided sufficiently recent imagery is available.</p>
+<p>Stormento adjusts radar colors for visual consistency across providers. Observation times, coverage and image quality may vary.</p>
+<p>Stormento is independently developed and is not affiliated with or endorsed by these organizations.</p>
+<h2 id="maps-and-places">Maps and places</h2>
+<p>Stormento uses OpenFreeMap, OpenMapTiles and OpenStreetMap to display geographic information.</p>
+<p>Place search combines information from the U.S. Census Bureau and the U.S. Geological Survey, including cities, towns, rural communities and other populated places.</p>
+<p>Search results represent approximate locations. Communities may share names, extend across county boundaries or appear differently across geographic datasets.</p>
+<p>County names help distinguish places. <strong>They do not determine whether an official weather alert applies to your location.</strong></p>
+<p>Geographic information may change over time, and some locations or boundaries may be incomplete or outdated.</p>
+<details class="geo-credits">
+<summary>Geographic data and credits</summary>
+<h3 class="topic">Base map</h3>
+<p><a href="https://openfreemap.org/#attribution">OpenFreeMap</a> provides the map using the <a href="https://openmaptiles.org/schema/">OpenMapTiles schema (CC BY)</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under the Open Database License (ODbL). OpenStreetMap also provides fallback map tiles.</p>
+<h3 class="topic">Places and counties</h3>
+<p>Stormento uses the U.S. Census Bureau’s <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2025.html">2025 Gazetteer Places file</a> for place names and reference points. County labels for these points come from the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html">2025 TIGER/Line Counties file</a>.</p>
+<h3 class="topic">Additional communities</h3>
+<p>The U.S. Geological Survey’s <a href="https://www.usgs.gov/us-board-on-geographic-names/download-gnis-data">Geographic Names Information System (GNIS)</a> provides additional names, locations and county labels from its November 2026 Populated Places dataset.</p>
+<h3 class="topic">County boundaries</h3>
+<p>Stormento’s unofficial county matching uses approximate boundaries derived from the <a href="https://www.weather.gov/gis/Counties">NOAA/NWS U.S. Counties dataset</a> dated April 16, 2026 for the contiguous United States and Washington, D.C. Marine areas and forecast zones have limited coverage. Stormento’s copyright excludes <a href="https://www.weather.gov/disclaimer">NWS material</a>.</p>
+</details>
+<h2 id="map-images">Using map images</h2>
+<p>You may share Stormento screenshots for personal use, attributed social media posts and noncommercial educational demonstrations.</p>
+<p>Keep third-party credits visible and readable in the image. For social posts, credit Stormento in the image or caption. Remove personal information and private locations before sharing.</p>
+<p>Include the observation date, time and time zone whenever available. Clearly identify historical imagery and avoid editing images in ways that misrepresent weather conditions or official warnings.</p>
+<h3>Check the crop</h3>
+<p>These illustrations use a fictional map and simulated radar. Before posting, check that the preview still shows the full credit line.</p>
+<div class="crop-pair">
+<figure>
+<div class="sample-map">
+<div><img src="../logo.svg" alt="">Stormento</div>
+<small>History · 8:30 PM CST</small>
+</div>
+<div class="sample-credit">Radar via NOAA<br>OpenFreeMap © OpenMapTiles<br>© OpenStreetMap contributors</div>
+<figcaption><strong>✓ Ready to share</strong>Map and radar credits are readable.</figcaption>
+</figure>
+<figure>
+<div class="sample-map">
+<div><img src="../logo.svg" alt="">Stormento</div>
+<small>History · 8:30 PM CST</small>
+</div>
+<figcaption><strong>✕ Adjust the crop</strong>The bottom edge cuts off the map and radar credits. Restore them before posting.</figcaption>
+</figure>
+</div>
+<h3>Example captions</h3>
+<dl class="share-captions">
+<dt>Recent observation</dt>
+<dd>Radar imagery via Stormento · December 28, 2026 · 3:15 PM CST</dd>
+<dt>Historical observation</dt>
+<dd>Historical radar imagery via Stormento · December 27, 2026 · 8:30 PM CST</dd>
+</dl>
+<p>Commercial use requires prior written authorization from Stormento. Applicable third-party licenses remain in effect. See <a href="../terms/index.html#permitted-use">permitted uses</a> in the Terms of Use.</p>
+<p>Follow the <a href="https://openfreemap.org/#attribution">OpenFreeMap credits</a> and <a href="https://osmfoundation.org/wiki/Licence/Attribution_Guidelines">OpenStreetMap attribution guidelines</a> for the sources shown. Check each provider’s terms before redistributing data. See <a href="../licenses/index.html">Software licenses</a> for the map software and typeface.</p>
+
+    <a class="back" href="../legal/index.html">← All pages</a>
+    </main></div><footer class="credits"><nav aria-label="Policies"><a href="../privacy/index.html">Privacy</a>
+<a href="../terms/index.html">Terms</a>
+<a href="../disclaimer/index.html">Weather disclaimer</a>
+<a href="../legal/index.html">All pages</a>
+</nav><div class="creditLines">© 2026 Indigo Sun Studios LLC. All rights reserved.<br>Developed by Yogesh Patel</div></footer></body></html>

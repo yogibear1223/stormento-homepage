@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none">
+ <circle cx="18.5" cy="21" r="16.5" fill="#0b141a" stroke="#94acb7" stroke-width="2.6"/>
+ <g stroke="#ffe16b" stroke-width="1.5">
+  <circle class="logoPulse" cx="18.5" cy="21" r="7" opacity="0"/>
+  <circle cx="18.5" cy="21" r="7" opacity=".48"/>
+ </g>
+ <circle cx="18.5" cy="21" r="4.2" fill="#ffe16b"/>
+ <path transform="translate(28.5 9)" fill="#f0f6fa" stroke="#0b141a" stroke-width="1.6" paint-order="stroke" d="M-5 5a4.4 4.4 0 0 1-.4-8.8A6 6 0 0 1 6-3a4 4 0 0 1 0 8Z"/>
+ 
+</svg>
