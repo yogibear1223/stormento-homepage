@@ -16,7 +16,6 @@ header{padding: max(22px,env(safe-area-inset-top)) 0 22px;border-bottom:1px soli
 .word img{width:1.7em}
 .legal header button{margin-left:auto}
 .legal .layout{display:block;max-width:42rem}
-.legal footer nav{display:flex}
 .all{margin-left:auto;padding:10px;color:inherit;font-size:.95rem}
 header button,.guide button{color:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:50%;width:44px;height:44px;flex-shrink:0}
 header button:not([hidden]){display:grid;place-items:center}
@@ -63,7 +62,6 @@ h3.topic+p{margin-top:0}
 .legal main nav a{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);padding:14px 0;color:inherit;text-decoration:none;gap:10px}
 .legal main nav a:after{content:'→';color:var(--accent)}
 .legal main nav a:hover{color:var(--accent)}
-.back:not([hidden]){display:inline-block;margin-top:28px}
 .brand-names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1rem;margin:1.5rem 0 .5rem}
 .brand-names div{border-top:1px solid var(--rule);padding-block:.6rem}
 .brand-names dt{font-size:.95rem;font-weight:650;color:var(--body);margin-bottom:.3rem}
@@ -110,7 +108,10 @@ figcaption{font-size:.9rem;color:var(--body);margin-top:6px}
 .credits,#releaseInfo{color:var(--body);font-size:13px;line-height:1.45;text-align:center;padding:15px 0 max(24px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}
 footer nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--accent);font-size:14px;min-width:44px;justify-content:center}
-footer a:hover{text-decoration:underline}
+footer nav.compactPolicies{display:flex;column-gap:20px}
+footer .compactPolicies a{position:relative;text-underline-offset:4px}
+footer .compactPolicies a+a::before{content:"";position:absolute;left:-11px;width:3px;height:3px;border-radius:50%;background:currentColor}
+footer a:hover,footer a:focus-visible{text-decoration:underline}
 body.guide{background:#172733}
 .guide main{display:grid;justify-items:center;padding-top:20vh;gap:24px}
 .guide main button{width:auto;border-radius:24px;padding:0 22px;font:inherit}
